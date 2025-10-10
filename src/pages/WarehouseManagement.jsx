@@ -21,10 +21,10 @@ import {
 } from 'lucide-react';
 
 const WarehouseManagement = () => {
-  const [activeTab, setActiveTab] = useState('inventory');
+  const [activeTab, setActiveTab] = useState('ton-kho');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [selectedStatus, setSelectedStatus] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState('tat-ca');
+  const [selectedStatus, setSelectedStatus] = useState('tat-ca');
 
   // Sample inventory data
   const inventoryItems = [
@@ -40,7 +40,7 @@ const WarehouseManagement = () => {
       supplier: 'Fresh Meat Co.',
       lastRestocked: '2024-01-15',
       expiryDate: '2024-01-25',
-      status: 'in-stock',
+      status: 'con-hang',
       location: 'Freezer A-1'
     },
     {
@@ -55,7 +55,7 @@ const WarehouseManagement = () => {
       supplier: 'Bakery Supplies Ltd.',
       lastRestocked: '2024-01-14',
       expiryDate: '2024-01-20',
-      status: 'low-stock',
+      status: 'sap-het',
       location: 'Cooler B-2'
     },
     {
@@ -70,7 +70,7 @@ const WarehouseManagement = () => {
       supplier: 'Fresh Produce Inc.',
       lastRestocked: '2024-01-16',
       expiryDate: '2024-01-22',
-      status: 'in-stock',
+      status: 'con-hang',
       location: 'Cooler C-1'
     },
     {
@@ -85,7 +85,7 @@ const WarehouseManagement = () => {
       supplier: 'Dairy Fresh Co.',
       lastRestocked: '2024-01-10',
       expiryDate: '2024-01-18',
-      status: 'critical',
+      status: 'nguy-hiem',
       location: 'Cooler A-3'
     },
     {
@@ -100,13 +100,13 @@ const WarehouseManagement = () => {
       supplier: 'Frozen Foods Ltd.',
       lastRestocked: '2024-01-12',
       expiryDate: '2024-06-15',
-      status: 'in-stock',
+      status: 'con-hang',
       location: 'Freezer B-1'
     }
   ];
 
   const categories = ['Meat', 'Bakery', 'Vegetables', 'Dairy', 'Frozen', 'Beverages', 'Condiments'];
-  const statuses = ['in-stock', 'low-stock', 'critical', 'out-of-stock'];
+  const statuses = ['con-hang', 'sap-het', 'nguy-hiem', 'het-hang'];
 
   // Recent activities
   const recentActivities = [
@@ -141,18 +141,18 @@ const WarehouseManagement = () => {
     const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          item.supplier.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
-    const matchesStatus = selectedStatus === 'all' || item.status === selectedStatus;
+    const matchesCategory = selectedCategory === 'tat-ca' || item.category === selectedCategory;
+    const matchesStatus = selectedStatus === 'tat-ca' || item.status === selectedStatus;
     
     return matchesSearch && matchesCategory && matchesStatus;
   });
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'in-stock': return 'bg-green-100 text-green-800';
-      case 'low-stock': return 'bg-yellow-100 text-yellow-800';
-      case 'critical': return 'bg-red-100 text-red-800';
-      case 'out-of-stock': return 'bg-gray-100 text-gray-800';
+      case 'con-hang': return 'bg-green-100 text-green-800';
+      case 'sap-het': return 'bg-yellow-100 text-yellow-800';
+      case 'nguy-hiem': return 'bg-red-100 text-red-800';
+      case 'het-hang': return 'bg-gray-100 text-gray-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -163,41 +163,41 @@ const WarehouseManagement = () => {
 
   const getStockBarColor = (status) => {
     switch (status) {
-      case 'in-stock': return 'bg-green-500';
-      case 'low-stock': return 'bg-yellow-500';
-      case 'critical': return 'bg-red-500';
-      case 'out-of-stock': return 'bg-gray-500';
+      case 'con-hang': return 'bg-green-500';
+      case 'sap-het': return 'bg-yellow-500';
+      case 'nguy-hiem': return 'bg-red-500';
+      case 'het-hang': return 'bg-gray-500';
       default: return 'bg-gray-500';
     }
   };
 
   // Calculate stats
   const totalItems = inventoryItems.length;
-  const lowStockItems = inventoryItems.filter(item => item.status === 'low-stock' || item.status === 'critical').length;
+  const lowStockItems = inventoryItems.filter(item => item.status === 'sap-het' || item.status === 'nguy-hiem').length;
   const totalValue = inventoryItems.reduce((sum, item) => sum + (item.currentStock * item.costPerUnit), 0);
-  const criticalItems = inventoryItems.filter(item => item.status === 'critical').length;
+  const criticalItems = inventoryItems.filter(item => item.status === 'nguy-hiem').length;
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Warehouse Management</h1>
-          <p className="text-gray-600 mt-2">Inventory overview and stock management</p>
+          <h1 className="text-3xl font-bold text-gray-900">Quản lý kho hàng</h1>
+          <p className="text-gray-600 mt-2">Tổng quan tồn kho và quản lý hàng hóa</p>
         </div>
         
         <div className="flex items-center space-x-3">
           <button className="flex items-center space-x-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
             <Download className="w-4 h-4" />
-            <span>Export</span>
+            <span>Xuất dữ liệu</span>
           </button>
           <button className="flex items-center space-x-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
             <Upload className="w-4 h-4" />
-            <span>Import</span>
+            <span>Nhập dữ liệu</span>
           </button>
           <button className="flex items-center space-x-2 px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors">
             <Plus className="w-4 h-4" />
-            <span>Add Item</span>
+            <span>Thêm sản phẩm</span>
           </button>
         </div>
       </div>
@@ -207,7 +207,7 @@ const WarehouseManagement = () => {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Total Items</p>
+              <p className="text-sm text-gray-600">Tổng sản phẩm</p>
               <p className="text-2xl font-bold text-gray-900">{totalItems}</p>
             </div>
             <Package className="w-8 h-8 text-blue-600" />
@@ -217,7 +217,7 @@ const WarehouseManagement = () => {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Low Stock Alerts</p>
+              <p className="text-sm text-gray-600">Cảnh báo tồn kho thấp</p>
               <p className="text-2xl font-bold text-yellow-600">{lowStockItems}</p>
             </div>
             <AlertTriangle className="w-8 h-8 text-yellow-600" />
@@ -227,7 +227,7 @@ const WarehouseManagement = () => {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Critical Items</p>
+              <p className="text-sm text-gray-600">Sản phẩm cần chú ý</p>
               <p className="text-2xl font-bold text-red-600">{criticalItems}</p>
             </div>
             <AlertTriangle className="w-8 h-8 text-red-600" />
@@ -237,7 +237,7 @@ const WarehouseManagement = () => {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Total Value</p>
+              <p className="text-sm text-gray-600">Tổng giá trị</p>
               <p className="text-2xl font-bold text-green-600">
                 {new Intl.NumberFormat('vi-VN', {
                   style: 'currency',
@@ -256,30 +256,30 @@ const WarehouseManagement = () => {
         <div className="border-b border-gray-200">
           <nav className="flex space-x-8 px-6">
             <button
-              onClick={() => setActiveTab('inventory')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'inventory'
+              onClick={() => setActiveTab('ton-kho')}
+            className={`py-4 px-1 border-b-2 font-medium text-sm ${
+              activeTab === 'ton-kho'
                   ? 'border-primary-500 text-primary-600'
                   : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
             >
-              Inventory Overview
+              Tổng quan tồn kho
             </button>
             <button
-              onClick={() => setActiveTab('activities')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'activities'
+              onClick={() => setActiveTab('hoat-dong')}
+            className={`py-4 px-1 border-b-2 font-medium text-sm ${
+              activeTab === 'hoat-dong'
                   ? 'border-primary-500 text-primary-600'
                   : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
             >
-              Recent Activities
+              Hoạt động gần đây
             </button>
           </nav>
         </div>
 
         <div className="p-6">
-          {activeTab === 'inventory' && (
+          {activeTab === 'ton-kho' && (
             <div className="space-y-6">
               {/* Filters */}
               <div className="flex items-center space-x-4">
@@ -287,7 +287,7 @@ const WarehouseManagement = () => {
                   <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
                   <input
                     type="text"
-                    placeholder="Search inventory..."
+                    placeholder="Tìm kiếm tồn kho..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
@@ -299,7 +299,7 @@ const WarehouseManagement = () => {
                   onChange={(e) => setSelectedCategory(e.target.value)}
                   className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 >
-                  <option value="all">All Categories</option>
+                  <option value="tat-ca">Tất cả danh mục</option>
                   {categories.map(category => (
                     <option key={category} value={category}>{category}</option>
                   ))}
@@ -310,7 +310,7 @@ const WarehouseManagement = () => {
                   onChange={(e) => setSelectedStatus(e.target.value)}
                   className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 >
-                  <option value="all">All Status</option>
+                  <option value="tat-ca">Tất cả trạng thái</option>
                   {statuses.map(status => (
                     <option key={status} value={status}>{status}</option>
                   ))}
@@ -318,7 +318,7 @@ const WarehouseManagement = () => {
 
                 <button className="flex items-center space-x-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
                   <RefreshCw className="w-4 h-4" />
-                  <span>Refresh</span>
+                  <span>Làm mới</span>
                 </button>
               </div>
 
@@ -328,22 +328,22 @@ const WarehouseManagement = () => {
                   <thead className="bg-gray-50">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Item
+                        Sản phẩm
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Stock Level
+                        Mức tồn kho
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Status
+                        Trạng thái
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Value
+                        Giá trị
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Expiry
+                        Hạn sử dụng
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Actions
+                        Thao tác
                       </th>
                     </tr>
                   </thead>
@@ -404,13 +404,13 @@ const WarehouseManagement = () => {
             </div>
           )}
 
-          {activeTab === 'activities' && (
+          {activeTab === 'hoat-dong' && (
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-gray-900">Recent Activities</h3>
+                <h3 className="text-lg font-semibold text-gray-900">Hoạt động gần đây</h3>
                 <button className="flex items-center space-x-2 px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors">
                   <Plus className="w-4 h-4" />
-                  <span>Add Activity</span>
+                  <span>Thêm hoạt động</span>
                 </button>
               </div>
 

@@ -121,7 +121,7 @@ const KPICard = ({
                 <span className="font-medium">
                   {Math.abs(change)}%
                 </span>
-                <span className="text-gray-500">vs last period</span>
+                <span className="text-gray-500">so với kỳ trước</span>
               </div>
             )}
           </div>
@@ -153,7 +153,7 @@ const KPICard = ({
       {onClick && (
         <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
           <div className="text-xs text-gray-500 flex items-center">
-            <span>Click to view details</span>
+            <span>Nhấp để xem chi tiết</span>
             <svg className="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
@@ -170,7 +170,7 @@ export const RevenueCard = (props) => (
     {...props}
     color="green"
     format="currency"
-    title="Total Revenue"
+    title="Tổng doanh thu"
   />
 );
 
@@ -179,7 +179,7 @@ export const OrdersCard = (props) => (
     {...props}
     color="blue"
     format="number"
-    title="Total Orders"
+    title="Tổng đơn hàng"
   />
 );
 
@@ -188,7 +188,7 @@ export const InventoryCard = (props) => (
     {...props}
     color="orange"
     format="number"
-    title="Inventory Items"
+    title="Sản phẩm tồn kho"
   />
 );
 
@@ -197,7 +197,7 @@ export const PerformanceCard = (props) => (
     {...props}
     color="purple"
     format="percentage"
-    title="Performance Score"
+    title="Điểm hiệu suất"
   />
 );
 

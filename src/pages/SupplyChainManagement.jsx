@@ -28,8 +28,8 @@ import {
 const SupplyChainManagement = () => {
   const [activeTab, setActiveTab] = useState('suppliers');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [selectedStatus, setSelectedStatus] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState('tat-ca');
+  const [selectedStatus, setSelectedStatus] = useState('tat-ca');
 
   // Sample suppliers data
   const suppliers = [
@@ -45,7 +45,7 @@ const SupplyChainManagement = () => {
       rating: 4.8,
       totalOrders: 156,
       totalValue: 2450000000,
-      status: 'active',
+      status: 'hoat-dong',
       lastOrder: '2024-01-15',
       products: ['Beef Patty', 'Chicken Breast', 'Pork Belly'],
       paymentTerms: '30 days',
@@ -63,7 +63,7 @@ const SupplyChainManagement = () => {
       rating: 4.6,
       totalOrders: 89,
       totalValue: 890000000,
-      status: 'active',
+      status: 'hoat-dong',
       lastOrder: '2024-01-14',
       products: ['Pizza Dough', 'Bread Rolls', 'Flour'],
       paymentTerms: '15 days',
@@ -81,7 +81,7 @@ const SupplyChainManagement = () => {
       rating: 4.9,
       totalOrders: 234,
       totalValue: 1200000000,
-      status: 'active',
+      status: 'hoat-dong',
       lastOrder: '2024-01-16',
       products: ['Tomatoes', 'Lettuce', 'Onions', 'Bell Peppers'],
       paymentTerms: '7 days',
@@ -99,7 +99,7 @@ const SupplyChainManagement = () => {
       rating: 4.3,
       totalOrders: 67,
       totalValue: 780000000,
-      status: 'pending',
+      status: 'cho-duyet',
       lastOrder: '2024-01-10',
       products: ['Cheese', 'Milk', 'Butter', 'Yogurt'],
       paymentTerms: '21 days',
@@ -117,7 +117,7 @@ const SupplyChainManagement = () => {
       rating: 4.7,
       totalOrders: 123,
       totalValue: 1560000000,
-      status: 'active',
+      status: 'hoat-dong',
       lastOrder: '2024-01-12',
       products: ['French Fries', 'Ice Cream', 'Frozen Vegetables'],
       paymentTerms: '30 days',
@@ -160,7 +160,7 @@ const SupplyChainManagement = () => {
         { name: 'Cheese', quantity: 25, unit: 'kg', unitPrice: 120000 }
       ],
       totalAmount: 3000000,
-      status: 'pending',
+      status: 'cho-duyet',
       orderDate: '2024-01-15',
       expectedDelivery: '2024-01-17',
       actualDelivery: null
@@ -168,46 +168,45 @@ const SupplyChainManagement = () => {
   ];
 
   const categories = ['Meat & Poultry', 'Bakery & Grains', 'Vegetables & Fruits', 'Dairy Products', 'Frozen Products', 'Beverages', 'Condiments'];
-  const statuses = ['active', 'pending', 'inactive'];
-  const orderStatuses = ['pending', 'confirmed', 'in-transit', 'delivered', 'cancelled'];
+  const statuses = ['hoat-dong', 'cho-duyet', 'khong-hoat-dong'];
 
   // Filter suppliers
   const filteredSuppliers = suppliers.filter(supplier => {
     const matchesSearch = supplier.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          supplier.contact.email.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesCategory = selectedCategory === 'all' || supplier.category === selectedCategory;
-    const matchesStatus = selectedStatus === 'all' || supplier.status === selectedStatus;
+    const matchesCategory = selectedCategory === 'tat-ca' || supplier.category === selectedCategory;
+    const matchesStatus = selectedStatus === 'tat-ca' || supplier.status === selectedStatus;
     
     return matchesSearch && matchesCategory && matchesStatus;
   });
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'active': return 'bg-green-100 text-green-800';
-      case 'pending': return 'bg-yellow-100 text-yellow-800';
-      case 'inactive': return 'bg-gray-100 text-gray-800';
-      case 'delivered': return 'bg-green-100 text-green-800';
-      case 'in-transit': return 'bg-blue-100 text-blue-800';
-      case 'confirmed': return 'bg-purple-100 text-purple-800';
-      case 'cancelled': return 'bg-red-100 text-red-800';
+      case 'hoat-dong': return 'bg-green-100 text-green-800';
+      case 'cho-duyet': return 'bg-yellow-100 text-yellow-800';
+      case 'khong-hoat-dong': return 'bg-gray-100 text-gray-800';
+      case 'da-giao': return 'bg-green-100 text-green-800';
+      case 'dang-van-chuyen': return 'bg-blue-100 text-blue-800';
+      case 'da-xac-nhan': return 'bg-purple-100 text-purple-800';
+      case 'da-huy': return 'bg-red-100 text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
 
   const getStatusIcon = (status) => {
     switch (status) {
-      case 'delivered': return <CheckCircle className="w-4 h-4" />;
-      case 'in-transit': return <Truck className="w-4 h-4" />;
-      case 'pending': return <Clock className="w-4 h-4" />;
-      case 'cancelled': return <XCircle className="w-4 h-4" />;
+      case 'da-giao': return <CheckCircle className="w-4 h-4" />;
+      case 'dang-van-chuyen': return <Truck className="w-4 h-4" />;
+      case 'cho-duyet': return <Clock className="w-4 h-4" />;
+      case 'da-huy': return <XCircle className="w-4 h-4" />;
       default: return <Clock className="w-4 h-4" />;
     }
   };
 
   // Calculate stats
   const totalSuppliers = suppliers.length;
-  const activeSuppliers = suppliers.filter(s => s.status === 'active').length;
+  const activeSuppliers = suppliers.filter(s => s.status === 'hoat-dong').length;
   const totalSpend = suppliers.reduce((sum, supplier) => sum + supplier.totalValue, 0);
   const avgRating = suppliers.reduce((sum, supplier) => sum + supplier.rating, 0) / suppliers.length;
 
@@ -216,22 +215,22 @@ const SupplyChainManagement = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Supply Chain Management</h1>
-          <p className="text-gray-600 mt-2">Supplier directory and procurement management</p>
+          <h1 className="text-3xl font-bold text-gray-900">Quản lý chuỗi cung ứng</h1>
+          <p className="text-gray-600 mt-2">Danh bạ nhà cung cấp và quản lý mua sắm</p>
         </div>
         
         <div className="flex items-center space-x-3">
           <button className="flex items-center space-x-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
             <Download className="w-4 h-4" />
-            <span>Export</span>
+            <span>Xuất dữ liệu</span>
           </button>
           <button className="flex items-center space-x-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
             <Upload className="w-4 h-4" />
-            <span>Import</span>
+            <span>Nhập dữ liệu</span>
           </button>
           <button className="flex items-center space-x-2 px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors">
             <Plus className="w-4 h-4" />
-            <span>Add Supplier</span>
+            <span>Thêm nhà cung cấp</span>
           </button>
         </div>
       </div>
@@ -241,7 +240,7 @@ const SupplyChainManagement = () => {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Total Suppliers</p>
+              <p className="text-sm text-gray-600">Tổng nhà cung cấp</p>
               <p className="text-2xl font-bold text-gray-900">{totalSuppliers}</p>
             </div>
             <Users className="w-8 h-8 text-blue-600" />
@@ -251,7 +250,7 @@ const SupplyChainManagement = () => {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Active Suppliers</p>
+              <p className="text-sm text-gray-600">Nhà cung cấp hoạt động</p>
               <p className="text-2xl font-bold text-green-600">{activeSuppliers}</p>
             </div>
             <CheckCircle className="w-8 h-8 text-green-600" />
@@ -261,7 +260,7 @@ const SupplyChainManagement = () => {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Total Spend</p>
+              <p className="text-sm text-gray-600">Tổng chi tiêu</p>
               <p className="text-2xl font-bold text-purple-600">
                 {new Intl.NumberFormat('vi-VN', {
                   style: 'currency',
@@ -277,7 +276,7 @@ const SupplyChainManagement = () => {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Avg Rating</p>
+              <p className="text-sm text-gray-600">Đánh giá trung bình</p>
               <p className="text-2xl font-bold text-yellow-600">{avgRating.toFixed(1)}</p>
             </div>
             <Star className="w-8 h-8 text-yellow-600" />
@@ -297,7 +296,7 @@ const SupplyChainManagement = () => {
                   : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
             >
-              Supplier Directory
+              Danh bạ nhà cung cấp
             </button>
             <button
               onClick={() => setActiveTab('procurement')}
@@ -307,7 +306,7 @@ const SupplyChainManagement = () => {
                   : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
             >
-              Procurement Orders
+              Đơn hàng mua sắm
             </button>
           </nav>
         </div>
@@ -321,7 +320,7 @@ const SupplyChainManagement = () => {
                   <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
                   <input
                     type="text"
-                    placeholder="Search suppliers..."
+                    placeholder="Tìm kiếm nhà cung cấp..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
@@ -333,7 +332,7 @@ const SupplyChainManagement = () => {
                   onChange={(e) => setSelectedCategory(e.target.value)}
                   className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 >
-                  <option value="all">All Categories</option>
+                  <option value="tat-ca">Tất cả danh mục</option>
                   {categories.map(category => (
                     <option key={category} value={category}>{category}</option>
                   ))}
@@ -344,7 +343,7 @@ const SupplyChainManagement = () => {
                   onChange={(e) => setSelectedStatus(e.target.value)}
                   className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 >
-                  <option value="all">All Status</option>
+                  <option value="tat-ca">Tất cả trạng thái</option>
                   {statuses.map(status => (
                     <option key={status} value={status}>{status}</option>
                   ))}
@@ -382,18 +381,18 @@ const SupplyChainManagement = () => {
 
                     <div className="grid grid-cols-2 gap-4 mb-4">
                       <div>
-                        <p className="text-xs text-gray-500">Rating</p>
+                        <p className="text-xs text-gray-500">Đánh giá</p>
                         <div className="flex items-center space-x-1">
                           <Star className="w-4 h-4 text-yellow-400 fill-current" />
                           <span className="text-sm font-medium">{supplier.rating}</span>
                         </div>
                       </div>
                       <div>
-                        <p className="text-xs text-gray-500">Total Orders</p>
+                        <p className="text-xs text-gray-500">Tổng đơn hàng</p>
                         <p className="text-sm font-medium">{supplier.totalOrders}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-gray-500">Total Value</p>
+                        <p className="text-xs text-gray-500">Tổng giá trị</p>
                         <p className="text-sm font-medium">
                           {new Intl.NumberFormat('vi-VN', {
                             style: 'currency',
@@ -403,7 +402,7 @@ const SupplyChainManagement = () => {
                         </p>
                       </div>
                       <div>
-                        <p className="text-xs text-gray-500">Last Order</p>
+                        <p className="text-xs text-gray-500">Đơn hàng cuối</p>
                         <p className="text-sm font-medium">
                           {new Date(supplier.lastOrder).toLocaleDateString('vi-VN')}
                         </p>
@@ -411,7 +410,7 @@ const SupplyChainManagement = () => {
                     </div>
 
                     <div className="mb-4">
-                      <p className="text-xs text-gray-500 mb-2">Products</p>
+                      <p className="text-xs text-gray-500 mb-2">Sản phẩm</p>
                       <div className="flex flex-wrap gap-1">
                         {supplier.products.slice(0, 3).map((product, index) => (
                           <span key={index} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">
@@ -420,7 +419,7 @@ const SupplyChainManagement = () => {
                         ))}
                         {supplier.products.length > 3 && (
                           <span className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">
-                            +{supplier.products.length - 3} more
+                            +{supplier.products.length - 3} thêm
                           </span>
                         )}
                       </div>
@@ -428,7 +427,7 @@ const SupplyChainManagement = () => {
 
                     <div className="flex items-center justify-between pt-4 border-t border-gray-200">
                       <div className="text-xs text-gray-500">
-                        Payment: {supplier.paymentTerms} • Delivery: {supplier.deliveryTime}
+                        Thanh toán: {supplier.paymentTerms} • Giao hàng: {supplier.deliveryTime}
                       </div>
                       <div className="flex items-center space-x-2">
                         <button className="text-blue-600 hover:text-blue-900">
@@ -451,10 +450,10 @@ const SupplyChainManagement = () => {
           {activeTab === 'procurement' && (
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-gray-900">Procurement Orders</h3>
+                <h3 className="text-lg font-semibold text-gray-900">Đơn hàng mua sắm</h3>
                 <button className="flex items-center space-x-2 px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors">
                   <Plus className="w-4 h-4" />
-                  <span>New Order</span>
+                  <span>Đơn hàng mới</span>
                 </button>
               </div>
 
@@ -463,25 +462,25 @@ const SupplyChainManagement = () => {
                   <thead className="bg-gray-50">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Order ID
+                        Mã đơn hàng
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Supplier
+                        Nhà cung cấp
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Items
+                        Sản phẩm
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Amount
+                        Số tiền
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Status
+                        Trạng thái
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Delivery
+                        Giao hàng
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Actions
+                        Thao tác
                       </th>
                     </tr>
                   </thead>
@@ -521,9 +520,9 @@ const SupplyChainManagement = () => {
                           </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                          <div>Expected: {new Date(order.expectedDelivery).toLocaleDateString('vi-VN')}</div>
+                          <div>Dự kiến: {new Date(order.expectedDelivery).toLocaleDateString('vi-VN')}</div>
                           {order.actualDelivery && (
-                            <div>Actual: {new Date(order.actualDelivery).toLocaleDateString('vi-VN')}</div>
+                            <div>Thực tế: {new Date(order.actualDelivery).toLocaleDateString('vi-VN')}</div>
                           )}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">

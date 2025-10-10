@@ -151,7 +151,7 @@ const BrandSwitcher = ({
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <input
                   type="text"
-                  placeholder="Search brands..."
+                  placeholder="Tìm kiếm thương hiệu..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
@@ -165,7 +165,7 @@ const BrandSwitcher = ({
             {filteredBrands.length === 0 ? (
               <div className="px-4 py-8 text-center text-gray-500">
                 <Building2 className="w-8 h-8 mx-auto mb-2 text-gray-300" />
-                <p className="text-sm">No brands found</p>
+                <p className="text-sm">Không tìm thấy thương hiệu</p>
               </div>
             ) : (
               filteredBrands.map((brand) => {
@@ -222,7 +222,7 @@ const BrandSwitcher = ({
 
           {/* Footer */}
           <div className="px-4 py-2 border-t border-gray-100 text-xs text-gray-500">
-            {filteredBrands.length} of {brands.length} brands available
+            {filteredBrands.length} trong số {brands.length} thương hiệu có sẵn
           </div>
         </div>
       )}

@@ -119,36 +119,22 @@ const MainLayout = () => {
       </div>
 
       {/* Brand Theme Styles */}
-      <style jsx>{`
-        :root {
-          --brand-primary: ${currentBrandData.primaryColor};
-          --brand-secondary: ${currentBrandData.secondaryColor};
-        }
-        
-        .brand-primary {
-          background-color: var(--brand-primary);
-        }
-        
-        .brand-secondary {
-          background-color: var(--brand-secondary);
-        }
-        
-        .text-brand-primary {
-          color: var(--brand-primary);
-        }
-        
-        .text-brand-secondary {
-          color: var(--brand-secondary);
-        }
-        
-        .border-brand-primary {
-          border-color: var(--brand-primary);
-        }
-        
-        .border-brand-secondary {
-          border-color: var(--brand-secondary);
-        }
-      `}</style>
+      <style dangerouslySetInnerHTML={{
+        __html: `
+          :root {
+            --brand-primary: ${currentBrandData.primaryColor};
+            --brand-secondary: ${currentBrandData.secondaryColor};
+          }
+          
+          .brand-primary {
+            background-color: var(--brand-primary);
+          }
+          
+          .brand-secondary {
+            background-color: var(--brand-secondary);
+          }
+        `
+      }} />
     </div>
   );
 };

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { 
   Users, 
   UserPlus, 
@@ -16,312 +17,396 @@ import {
   MoreVertical,
   Edit,
   Trash2,
-  Eye
+  Eye,
+  DollarSign,
+  Award,
+  AlertTriangle,
+  CheckCircle,
+  XCircle,
+  Pause,
+  BarChart3,
+  FileText,
+  Settings,
+  Download,
+  Upload,
+  QrCode,
+  Smartphone,
+  Monitor,
+  Fingerprint
 } from 'lucide-react';
+import { employees, departments, positions, employeeStatuses } from '../data/employees';
+import EmployeeForm from '../components/forms/EmployeeForm';
+import EmployeePermissions from '../components/forms/EmployeePermissions';
+import TimekeepingSystem from '../components/forms/TimekeepingSystem';
+import HRReports from '../components/forms/HRReports';
 
 const HRManagement = () => {
-  const [activeTab, setActiveTab] = useState('employees');
+  const { currentBrand, currentBrandData } = useOutletContext();
+  const [activeTab, setActiveTab] = useState('dashboard');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedDepartment, setSelectedDepartment] = useState('all');
-  const [selectedStatus, setSelectedStatus] = useState('all');
+  const [selectedDepartment, setSelectedDepartment] = useState('tat-ca');
+  const [selectedStatus, setSelectedStatus] = useState('tat-ca');
+  const [viewMode, setViewMode] = useState('cards');
+  const [showEmployeeForm, setShowEmployeeForm] = useState(false);
+  const [selectedEmployee, setSelectedEmployee] = useState(null);
+  const [showPermissions, setShowPermissions] = useState(false);
+  const [showTimekeeping, setShowTimekeeping] = useState(false);
+  const [showReports, setShowReports] = useState(false);
 
-  // Sample employee data
-  const employees = [
+  // KPI data for HR dashboard
+  const hrKpiData = [
     {
-      id: 1,
-      name: 'Nguyễn Văn An',
-      position: 'Kitchen Manager',
-      department: 'Kitchen',
-      brand: 'Flyfood Central',
-      email: 'an.nguyen@flyfood.com',
-      phone: '0901234567',
-      status: 'active',
-      joinDate: '2023-01-15',
-      avatar: null,
-      attendance: { present: 22, absent: 2, late: 1 },
-      salary: 15000000,
-      performance: 4.5
+      title: 'Tổng số nhân viên',
+      value: employees.length,
+      change: '+3',
+      changeType: 'positive',
+      icon: Users,
+      color: 'blue'
     },
     {
-      id: 2,
-      name: 'Trần Thị Bình',
-      position: 'Cashier',
-      department: 'Service',
-      brand: 'Flyfood Express',
-      email: 'binh.tran@flyfood.com',
-      phone: '0901234568',
-      status: 'active',
-      joinDate: '2023-03-20',
-      avatar: null,
-      attendance: { present: 24, absent: 0, late: 0 },
-      salary: 8000000,
-      performance: 4.8
+      title: 'Nhân viên hoạt động',
+      value: employees.filter(emp => emp.status === 'hoat-dong').length,
+      change: '+2',
+      changeType: 'positive',
+      icon: UserCheck,
+      color: 'green'
     },
     {
-      id: 3,
-      name: 'Lê Minh Cường',
-      position: 'Delivery Driver',
-      department: 'Delivery',
-      brand: 'Flyfood Delivery',
-      email: 'cuong.le@flyfood.com',
-      phone: '0901234569',
-      status: 'active',
-      joinDate: '2023-02-10',
-      avatar: null,
-      attendance: { present: 20, absent: 3, late: 2 },
-      salary: 10000000,
-      performance: 4.2
+      title: 'Tỷ lệ chấm công',
+      value: '94.5%',
+      change: '+2.1%',
+      changeType: 'positive',
+      icon: Clock,
+      color: 'purple'
     },
     {
-      id: 4,
-      name: 'Phạm Thị Dung',
-      position: 'Store Manager',
-      department: 'Management',
-      brand: 'Flyfood Premium',
-      email: 'dung.pham@flyfood.com',
-      phone: '0901234570',
-      status: 'active',
-      joinDate: '2022-11-05',
-      avatar: null,
-      attendance: { present: 25, absent: 0, late: 0 },
-      salary: 20000000,
-      performance: 4.9
+      title: 'Lương trung bình',
+      value: '$42,500',
+      change: '+5.2%',
+      changeType: 'positive',
+      icon: DollarSign,
+      color: 'yellow'
     },
     {
-      id: 5,
-      name: 'Hoàng Văn Em',
-      position: 'Chef',
-      department: 'Kitchen',
-      brand: 'Flyfood Central',
-      email: 'em.hoang@flyfood.com',
-      phone: '0901234571',
-      status: 'on-leave',
-      joinDate: '2023-04-12',
-      avatar: null,
-      attendance: { present: 18, absent: 5, late: 1 },
-      salary: 12000000,
-      performance: 4.3
+      title: 'Đánh giá trung bình',
+      value: '4.2/5',
+      change: '+0.3',
+      changeType: 'positive',
+      icon: Award,
+      color: 'orange'
+    },
+    {
+      title: 'Nhân viên nghỉ phép',
+      value: employees.filter(emp => emp.status === 'nghi-phep').length,
+      change: '-1',
+      changeType: 'negative',
+      icon: Pause,
+      color: 'gray'
     }
   ];
 
-  const departments = ['Kitchen', 'Service', 'Delivery', 'Management'];
-  const statuses = ['active', 'on-leave', 'inactive'];
+  // Quick actions for HR
+  const quickActions = [
+    {
+      title: 'Thêm nhân viên mới',
+      description: 'Tạo hồ sơ nhân viên mới',
+      icon: UserPlus,
+      color: 'blue',
+      action: () => {
+        setSelectedEmployee(null);
+        setShowEmployeeForm(true);
+      }
+    },
+    {
+      title: 'Chấm công',
+      description: 'Quản lý chấm công nhân viên',
+      icon: Clock,
+      color: 'green',
+      action: () => setShowTimekeeping(true)
+    },
+    {
+      title: 'Báo cáo HR',
+      description: 'Xem báo cáo và thống kê',
+      icon: BarChart3,
+      color: 'purple',
+      action: () => setActiveTab('reports')
+    },
+    {
+      title: 'Phân quyền',
+      description: 'Quản lý quyền truy cập',
+      icon: Settings,
+      color: 'orange',
+      action: () => setShowPermissions(true)
+    },
+    {
+      title: 'Import/Export',
+      description: 'Nhập/xuất dữ liệu nhân viên',
+      icon: Upload,
+      color: 'indigo',
+      action: () => console.log('Import/Export')
+    },
+    {
+      title: 'Đánh giá hiệu suất',
+      description: 'Quản lý đánh giá nhân viên',
+      icon: Award,
+      color: 'pink',
+      action: () => console.log('Performance Review')
+    }
+  ];
 
-  // Filter employees
+  // Filter employees based on search and filters
   const filteredEmployees = employees.filter(employee => {
-    const matchesSearch = employee.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         employee.position.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         employee.email.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch = employee.fullName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         employee.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         employee.position.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesDepartment = selectedDepartment === 'all' || employee.department === selectedDepartment;
-    const matchesStatus = selectedStatus === 'all' || employee.status === selectedStatus;
+    const matchesDepartment = selectedDepartment === 'tat-ca' || employee.department === selectedDepartment;
+    const matchesStatus = selectedStatus === 'tat-ca' || employee.status === selectedStatus;
     
     return matchesSearch && matchesDepartment && matchesStatus;
   });
 
-  // Attendance data for today
-  const todayAttendance = [
-    { name: 'Nguyễn Văn An', checkIn: '08:00', status: 'present', department: 'Kitchen' },
-    { name: 'Trần Thị Bình', checkIn: '08:15', status: 'present', department: 'Service' },
-    { name: 'Lê Minh Cường', checkIn: '09:30', status: 'late', department: 'Delivery' },
-    { name: 'Phạm Thị Dung', checkIn: '07:45', status: 'present', department: 'Management' },
-    { name: 'Hoàng Văn Em', checkIn: '-', status: 'absent', department: 'Kitchen' }
-  ];
-
   const getStatusColor = (status) => {
     switch (status) {
       case 'active': return 'bg-green-100 text-green-800';
-      case 'on-leave': return 'bg-yellow-100 text-yellow-800';
-      case 'inactive': return 'bg-red-100 text-red-800';
+      case 'inactive': return 'bg-gray-100 text-gray-800';
+      case 'on_leave': return 'bg-yellow-100 text-yellow-800';
+      case 'terminated': return 'bg-red-100 text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
 
-  const getAttendanceStatusColor = (status) => {
+  const getStatusIcon = (status) => {
     switch (status) {
-      case 'present': return 'bg-green-100 text-green-800';
-      case 'late': return 'bg-yellow-100 text-yellow-800';
-      case 'absent': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'active': return CheckCircle;
+      case 'inactive': return XCircle;
+      case 'on_leave': return Pause;
+      case 'terminated': return AlertTriangle;
+      default: return XCircle;
     }
   };
 
-  const EmployeeCard = ({ employee }) => (
-    <div className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
-      <div className="flex items-start justify-between mb-4">
-        <div className="flex items-center space-x-4">
-          <div className="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white font-semibold">
-            {employee.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+  const handleEditEmployee = (employee) => {
+    setSelectedEmployee(employee);
+    setShowEmployeeForm(true);
+  };
+
+  const handleDeleteEmployee = (employeeId) => {
+    if (window.confirm('Bạn có chắc chắn muốn xóa nhân viên này?')) {
+      console.log('Delete employee:', employeeId);
+      // Implement delete logic here
+    }
+  };
+
+  const EmployeeCard = ({ employee }) => {
+    const StatusIcon = getStatusIcon(employee.status);
+    
+    return (
+      <div className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
+        <div className="flex items-start justify-between mb-4">
+          <div className="flex items-center space-x-3">
+            <div className="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">
+              <Users className="w-6 h-6 text-gray-600" />
+            </div>
+            <div>
+              <h3 className="font-semibold text-gray-900">{employee.fullName}</h3>
+              <p className="text-sm text-gray-600">{employee.position}</p>
+            </div>
           </div>
-          <div>
-            <h3 className="font-semibold text-gray-900">{employee.name}</h3>
-            <p className="text-sm text-gray-600">{employee.position}</p>
-            <p className="text-xs text-gray-500">{employee.brand}</p>
+          <div className="flex items-center space-x-2">
+            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(employee.status)}`}>
+              <StatusIcon className="w-3 h-3 mr-1" />
+              {employee.status}
+            </span>
+            <div className="relative">
+              <button className="p-1 hover:bg-gray-100 rounded">
+                <MoreVertical className="w-4 h-4 text-gray-500" />
+              </button>
+            </div>
           </div>
         </div>
-        
-        <div className="flex items-center space-x-2">
-          <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(employee.status)}`}>
-            {employee.status}
-          </span>
-          <button className="p-1 rounded-lg hover:bg-gray-100">
-            <MoreVertical className="w-4 h-4 text-gray-600" />
-          </button>
-        </div>
-      </div>
 
-      <div className="space-y-2 mb-4">
-        <div className="flex items-center space-x-2 text-sm text-gray-600">
-          <Mail className="w-4 h-4" />
-          <span>{employee.email}</span>
+        <div className="space-y-2 mb-4">
+          <div className="flex items-center text-sm text-gray-600">
+            <BadgeIcon className="w-4 h-4 mr-2" />
+            <span>{employee.department}</span>
+          </div>
+          <div className="flex items-center text-sm text-gray-600">
+            <Mail className="w-4 h-4 mr-2" />
+            <span>{employee.email}</span>
+          </div>
+          <div className="flex items-center text-sm text-gray-600">
+            <Phone className="w-4 h-4 mr-2" />
+            <span>{employee.phone}</span>
+          </div>
+          <div className="flex items-center text-sm text-gray-600">
+            <Calendar className="w-4 h-4 mr-2" />
+            <span>Ngày vào: {new Date(employee.hireDate).toLocaleDateString()}</span>
+          </div>
         </div>
-        <div className="flex items-center space-x-2 text-sm text-gray-600">
-          <Phone className="w-4 h-4" />
-          <span>{employee.phone}</span>
-        </div>
-        <div className="flex items-center space-x-2 text-sm text-gray-600">
-          <BadgeIcon className="w-4 h-4" />
-          <span>{employee.department}</span>
-        </div>
-      </div>
 
-      <div className="grid grid-cols-3 gap-2 mb-4">
-        <div className="text-center">
-          <div className="text-lg font-semibold text-green-600">{employee.attendance.present}</div>
-          <div className="text-xs text-gray-500">Present</div>
-        </div>
-        <div className="text-center">
-          <div className="text-lg font-semibold text-red-600">{employee.attendance.absent}</div>
-          <div className="text-xs text-gray-500">Absent</div>
-        </div>
-        <div className="text-center">
-          <div className="text-lg font-semibold text-yellow-600">{employee.attendance.late}</div>
-          <div className="text-xs text-gray-500">Late</div>
+        <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+          <div className="flex items-center space-x-4">
+            <div className="text-center">
+              <p className="text-sm font-medium text-gray-900">${employee.salary.toLocaleString()}</p>
+              <p className="text-xs text-gray-500">Lương</p>
+            </div>
+            <div className="text-center">
+              <p className="text-sm font-medium text-gray-900">{employee.performance.rating}/5</p>
+              <p className="text-xs text-gray-500">Đánh giá</p>
+            </div>
+          </div>
+          <div className="flex items-center space-x-2">
+            <button
+              onClick={() => handleEditEmployee(employee)}
+              className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+              title="Chỉnh sửa"
+            >
+              <Edit className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => console.log('View employee:', employee.id)}
+              className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+              title="Xem chi tiết"
+            >
+              <Eye className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => handleDeleteEmployee(employee.id)}
+              className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+              title="Xóa"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
-
-      <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-        <div className="text-sm text-gray-600">
-          Performance: <span className="font-semibold text-gray-900">{employee.performance}/5</span>
-        </div>
-        <div className="flex items-center space-x-2">
-          <button className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-600">
-            <Eye className="w-4 h-4" />
-          </button>
-          <button className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-600">
-            <Edit className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">HR Management</h1>
-          <p className="text-gray-600 mt-2">Employee directory and attendance tracking</p>
+          <h1 className="text-2xl font-bold text-gray-900">Quản lý nhân sự</h1>
+          <p className="text-gray-600">Quản lý nhân sự và chấm công</p>
         </div>
-        
         <div className="flex items-center space-x-3">
-          <button className="flex items-center space-x-2 px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors">
+          <button
+            onClick={() => {
+              setSelectedEmployee(null);
+              setShowEmployeeForm(true);
+            }}
+            className="flex items-center space-x-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
+          >
             <UserPlus className="w-4 h-4" />
-            <span>Add Employee</span>
+            <span>Thêm nhân viên</span>
           </button>
         </div>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600">Total Employees</p>
-              <p className="text-2xl font-bold text-gray-900">{employees.length}</p>
-            </div>
-            <Users className="w-8 h-8 text-blue-600" />
-          </div>
-        </div>
-        
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600">Present Today</p>
-              <p className="text-2xl font-bold text-green-600">
-                {todayAttendance.filter(a => a.status === 'present').length}
-              </p>
-            </div>
-            <UserCheck className="w-8 h-8 text-green-600" />
-          </div>
-        </div>
-        
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600">Absent Today</p>
-              <p className="text-2xl font-bold text-red-600">
-                {todayAttendance.filter(a => a.status === 'absent').length}
-              </p>
-            </div>
-            <UserX className="w-8 h-8 text-red-600" />
-          </div>
-        </div>
-        
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600">On Leave</p>
-              <p className="text-2xl font-bold text-yellow-600">
-                {employees.filter(e => e.status === 'on-leave').length}
-              </p>
-            </div>
-            <Calendar className="w-8 h-8 text-yellow-600" />
-          </div>
-        </div>
+      {/* Navigation Tabs */}
+      <div className="border-b border-gray-200">
+        <nav className="-mb-px flex space-x-8">
+          {[
+            { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
+            { id: 'employees', label: 'Nhân viên', icon: Users },
+            { id: 'timekeeping', label: 'Chấm công', icon: Clock },
+            { id: 'reports', label: 'Báo cáo', icon: FileText }
+          ].map((tab) => {
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex items-center space-x-2 py-2 px-1 border-b-2 font-medium text-sm ${
+                  activeTab === tab.id
+                    ? 'border-primary-500 text-primary-600'
+                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </nav>
       </div>
 
-      {/* Tabs */}
-      <div className="bg-white rounded-lg border border-gray-200">
-        <div className="border-b border-gray-200">
-          <nav className="flex space-x-8 px-6">
-            <button
-              onClick={() => setActiveTab('employees')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'employees'
-                  ? 'border-primary-500 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              Employee Directory
-            </button>
-            <button
-              onClick={() => setActiveTab('attendance')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'attendance'
-                  ? 'border-primary-500 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              Today's Attendance
-            </button>
-          </nav>
-        </div>
+      {/* Dashboard Tab */}
+      {activeTab === 'dashboard' && (
+        <div className="space-y-6">
+          {/* KPI Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {hrKpiData.map((kpi, index) => {
+              const Icon = kpi.icon;
+              return (
+                <div key={index} className="bg-white rounded-lg border border-gray-200 p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">{kpi.title}</p>
+                      <p className="text-2xl font-bold text-gray-900 mt-1">{kpi.value}</p>
+                    </div>
+                    <div className={`p-3 rounded-lg bg-${kpi.color}-100`}>
+                      <Icon className={`w-6 h-6 text-${kpi.color}-600`} />
+                    </div>
+                  </div>
+                  <div className="mt-4 flex items-center">
+                    <span className={`text-sm font-medium ${
+                      kpi.changeType === 'positive' ? 'text-green-600' : 'text-red-600'
+                    }`}>
+                      {kpi.change}
+                    </span>
+                    <span className="text-sm text-gray-500 ml-2">so với tháng trước</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
 
-        <div className="p-6">
-          {activeTab === 'employees' && (
-            <div className="space-y-6">
-              {/* Filters */}
-              <div className="flex items-center space-x-4">
-                <div className="relative flex-1">
-                  <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+          {/* Quick Actions */}
+          <div>
+            <h2 className="text-lg font-semibold text-gray-900 mb-4">Thao tác nhanh</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {quickActions.map((action, index) => {
+                const Icon = action.icon;
+                return (
+                  <button
+                    key={index}
+                    onClick={action.action}
+                    className="flex items-center space-x-3 p-4 bg-white border border-gray-200 rounded-lg hover:shadow-md transition-shadow text-left"
+                  >
+                    <div className={`p-2 rounded-lg bg-${action.color}-100`}>
+                      <Icon className={`w-5 h-5 text-${action.color}-600`} />
+                    </div>
+                    <div>
+                      <h3 className="font-medium text-gray-900">{action.title}</h3>
+                      <p className="text-sm text-gray-600">{action.description}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Employees Tab */}
+      {activeTab === 'employees' && (
+        <div className="space-y-6">
+          {/* Filters */}
+          <div className="bg-white rounded-lg border border-gray-200 p-4">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
+              <div className="flex flex-col sm:flex-row sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                   <input
                     type="text"
-                    placeholder="Search employees..."
+                    placeholder="Tìm kiếm nhân viên..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent w-full sm:w-64"
                   />
                 </div>
                 
@@ -330,96 +415,194 @@ const HRManagement = () => {
                   onChange={(e) => setSelectedDepartment(e.target.value)}
                   className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 >
-                  <option value="all">All Departments</option>
+                  <option value="tat-ca">Tất cả phòng ban</option>
                   {departments.map(dept => (
                     <option key={dept} value={dept}>{dept}</option>
                   ))}
                 </select>
-                
+
                 <select
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}
                   className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 >
-                  <option value="all">All Status</option>
-                  {statuses.map(status => (
+                  <option value="tat-ca">Tất cả trạng thái</option>
+                  {employeeStatuses.map(status => (
                     <option key={status} value={status}>{status}</option>
                   ))}
                 </select>
               </div>
 
-              {/* Employee Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredEmployees.map(employee => (
-                  <EmployeeCard key={employee.id} employee={employee} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'attendance' && (
-            <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-gray-900">
-                  Today's Attendance - {new Date().toLocaleDateString('vi-VN')}
-                </h3>
-                <button className="flex items-center space-x-2 px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors">
-                  <Clock className="w-4 h-4" />
-                  <span>Mark Attendance</span>
+              <div className="flex items-center space-x-3">
+                <div className="flex items-center space-x-1 bg-gray-100 rounded-lg p-1">
+                  <button
+                    onClick={() => setViewMode('cards')}
+                    className={`p-2 rounded ${viewMode === 'cards' ? 'bg-white shadow-sm' : ''}`}
+                  >
+                    <div className="w-4 h-4 grid grid-cols-2 gap-0.5">
+                      <div className="bg-gray-400 rounded-sm"></div>
+                      <div className="bg-gray-400 rounded-sm"></div>
+                      <div className="bg-gray-400 rounded-sm"></div>
+                      <div className="bg-gray-400 rounded-sm"></div>
+                    </div>
+                  </button>
+                  <button
+                    onClick={() => setViewMode('table')}
+                    className={`p-2 rounded ${viewMode === 'table' ? 'bg-white shadow-sm' : ''}`}
+                  >
+                    <div className="w-4 h-4 flex flex-col space-y-1">
+                      <div className="h-0.5 bg-gray-400 rounded"></div>
+                      <div className="h-0.5 bg-gray-400 rounded"></div>
+                      <div className="h-0.5 bg-gray-400 rounded"></div>
+                    </div>
+                  </button>
+                </div>
+                
+                <button className="flex items-center space-x-2 px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+                  <Download className="w-4 h-4" />
+                  <span>Xuất dữ liệu</span>
                 </button>
               </div>
+            </div>
+          </div>
 
-              <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-                <table className="min-w-full divide-y divide-gray-200">
-                  <thead className="bg-gray-50">
-                    <tr>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Employee
-                      </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Department
-                      </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Check In
-                      </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Status
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
-                    {todayAttendance.map((attendance, index) => (
-                      <tr key={index}>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="flex items-center">
-                            <div className="w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center text-white text-sm font-semibold mr-3">
-                              {attendance.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
-                            </div>
-                            <div className="text-sm font-medium text-gray-900">{attendance.name}</div>
-                          </div>
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                          {attendance.department}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                          {attendance.checkIn}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <span className={`px-2 py-1 rounded-full text-xs font-medium ${getAttendanceStatusColor(attendance.status)}`}>
-                            {attendance.status}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+          {/* Employee List */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredEmployees.map(employee => (
+              <EmployeeCard key={employee.id} employee={employee} />
+            ))}
+          </div>
+
+          {filteredEmployees.length === 0 && (
+            <div className="text-center py-12">
+              <Users className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+              <h3 className="text-lg font-medium text-gray-900 mb-2">Không tìm thấy nhân viên</h3>
+              <p className="text-gray-600">Thử thay đổi bộ lọc hoặc tìm kiếm với từ khóa khác.</p>
             </div>
           )}
         </div>
-      </div>
-    </div>
-  );
-};
+      )}
 
-export default HRManagement;
+      {/* Timekeeping Tab */}
+      {activeTab === 'timekeeping' && (
+        <div className="space-y-6">
+          <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <h2 className="text-lg font-semibold text-gray-900 mb-4">Hệ thống chấm công</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                { title: 'QR Code', icon: QrCode, description: 'Chấm công bằng QR code', color: 'blue' },
+                { title: 'Mobile App', icon: Smartphone, description: 'Chấm công qua ứng dụng di động', color: 'green' },
+                { title: 'Manual', icon: Monitor, description: 'Chấm công thủ công', color: 'yellow' },
+                { title: 'Biometric', icon: Fingerprint, description: 'Chấm công bằng vân tay', color: 'purple' }
+              ].map((method, index) => {
+                const Icon = method.icon;
+                return (
+                  <div key={index} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                    <div className={`p-3 rounded-lg bg-${method.color}-100 w-fit mb-3`}>
+                      <Icon className={`w-6 h-6 text-${method.color}-600`} />
+                    </div>
+                    <h3 className="font-medium text-gray-900 mb-1">{method.title}</h3>
+                    <p className="text-sm text-gray-600">{method.description}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Reports Tab */}
+       {activeTab === 'reports' && (
+         <div className="space-y-6">
+           <div className="bg-white rounded-lg border border-gray-200 p-6">
+             <div className="flex items-center justify-between mb-6">
+               <div>
+                 <h2 className="text-lg font-semibold text-gray-900">Báo cáo HR</h2>
+                 <p className="text-gray-600">Phân tích và thống kê dữ liệu nhân sự</p>
+               </div>
+               <button
+                 onClick={() => setShowReports(true)}
+                 className="flex items-center space-x-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
+               >
+                 <BarChart3 className="w-4 h-4" />
+                 <span>Xem báo cáo chi tiết</span>
+               </button>
+             </div>
+             
+             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+               {[
+                 { title: 'Tổng quan', description: 'KPI và metrics tổng quan', icon: BarChart3, color: 'blue' },
+                 { title: 'Chấm công', description: 'Báo cáo chấm công chi tiết', icon: Clock, color: 'green' },
+                 { title: 'Hiệu suất', description: 'Đánh giá hiệu suất nhân viên', icon: Award, color: 'purple' },
+                 { title: 'Lương thưởng', description: 'Phân tích lương và thưởng', icon: DollarSign, color: 'yellow' }
+               ].map((report, index) => {
+                 const Icon = report.icon;
+                 return (
+                   <div key={index} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer"
+                        onClick={() => setShowReports(true)}>
+                     <div className={`p-3 rounded-lg bg-${report.color}-100 w-fit mb-3`}>
+                       <Icon className={`w-6 h-6 text-${report.color}-600`} />
+                     </div>
+                     <h3 className="font-medium text-gray-900 mb-1">{report.title}</h3>
+                     <p className="text-sm text-gray-600">{report.description}</p>
+                   </div>
+                 );
+               })}
+             </div>
+           </div>
+         </div>
+       )}
+
+      {/* Employee Form Modal */}
+      {showEmployeeForm && (
+        <EmployeeForm
+          employee={selectedEmployee}
+          onClose={() => {
+            setShowEmployeeForm(false);
+            setSelectedEmployee(null);
+          }}
+          onSave={(employeeData) => {
+            console.log('Save employee:', employeeData);
+            // Implement save logic here
+            setShowEmployeeForm(false);
+            setSelectedEmployee(null);
+          }}
+        />
+      )}
+
+      {/* Employee Permissions Modal */}
+      {showPermissions && (
+        <EmployeePermissions
+          employee={selectedEmployee}
+          onClose={() => {
+            setShowPermissions(false);
+            setSelectedEmployee(null);
+          }}
+          onSave={(permissionData) => {
+            console.log('Save permissions:', permissionData);
+            // Implement permission save logic here
+            setShowPermissions(false);
+            setSelectedEmployee(null);
+          }}
+        />
+      )}
+
+      {/* Timekeeping System Modal */}
+      {showTimekeeping && (
+        <TimekeepingSystem
+          onClose={() => setShowTimekeeping(false)}
+        />
+      )}
+
+      {/* HR Reports Modal */}
+      {showReports && (
+        <HRReports
+          onClose={() => setShowReports(false)}
+        />
+      )}
+     </div>
+   );
+ };
+
+ export default HRManagement;

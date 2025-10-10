@@ -1,471 +1,413 @@
-import React, { useState, useEffect } from 'react';
-import { useOutletContext } from 'react-router-dom';
-import Card from '../components/common/Card';
-import StatCard from '../components/common/StatCard';
-import Table from '../components/common/Table';
-import Badge from '../components/common/Badge';
-import KPICard from '../components/dashboard/KPICard';
-import BrandSwitcher from '../components/dashboard/BrandSwitcher';
-import OrderStatusPipeline from '../components/dashboard/OrderStatusPipeline';
-import { 
-  getDashboardStats, 
-  getTopRestaurants, 
-  getOrderStatusDistribution,
-  getPopularDishes,
-  getRevenueData,
-  getHourlyOrderData
-} from '../data/analytics';
-import { getOrders, orderStatuses } from '../data/orders';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   TrendingUp, 
+  Users, 
   ShoppingCart, 
-  Building2, 
   DollarSign,
-  Users,
+  Building2,
   Package,
+  Truck,
   AlertTriangle,
-  Activity,
-  Bell,
+  CheckCircle,
+  Clock,
+  BarChart3,
+  ArrowUpRight,
+  ArrowDownRight,
   Calendar,
-  Filter
+  Bell
 } from 'lucide-react';
 
 const Dashboard = () => {
-  const { currentBrand, currentBrandData, onBrandChange } = useOutletContext();
-  const [timeFilter, setTimeFilter] = useState('today');
-  const [refreshKey, setRefreshKey] = useState(0);
+  const [selectedPeriod, setSelectedPeriod] = useState('hom-nay');
 
-  const stats = getDashboardStats();
-  const topRestaurants = getTopRestaurants();
-  const orderDistribution = getOrderStatusDistribution();
-  const popularDishes = getPopularDishes();
-  const revenueData = getRevenueData();
-  const hourlyData = getHourlyOrderData();
-  const recentOrders = getOrders().slice(0, 8);
+  // KPI Data
+  const kpiData = [
+    {
+      title: 'Tổng doanh thu',
+      value: '2.4 tỷ VNĐ',
+      change: '+12.5%',
+      changeType: 'positive',
+      icon: DollarSign,
+      color: 'green'
+    },
+    {
+      title: 'Đơn hàng hôm nay',
+      value: '1,247',
+      change: '+8.2%',
+      changeType: 'positive',
+      icon: ShoppingCart,
+      color: 'blue'
+    },
+    {
+      title: 'Nhân viên hoạt động',
+      value: '156',
+      change: '+2.1%',
+      changeType: 'positive',
+      icon: Users,
+      color: 'purple'
+    },
+    {
+      title: 'Cửa hàng hoạt động',
+      value: '12',
+      change: '0%',
+      changeType: 'neutral',
+      icon: Building2,
+      color: 'orange'
+    }
+  ];
 
-  // Sample alerts and notifications
-  const alerts = [
+  // Recent Activities
+  const recentActivities = [
     {
       id: 1,
-      type: 'warning',
-      title: 'Low Stock Alert',
-      message: 'Pizza dough running low at Pizza Corner',
-      time: '5 min ago',
-      priority: 'high'
+      type: 'don-hang',
+      title: 'Đơn hàng mới #12345',
+      description: 'Flyfood Central - 3 món, 450,000 VNĐ',
+      time: '2 phút trước',
+      status: 'moi'
     },
     {
       id: 2,
-      type: 'info',
-      title: 'New Order Peak',
-      message: 'Lunch rush started - 15% above average',
-      time: '12 min ago',
-      priority: 'medium'
+      type: 'kho-hang',
+      title: 'Cảnh báo tồn kho',
+      description: 'Thịt bò sắp hết hàng tại Flyfood Express',
+      time: '15 phút trước',
+      status: 'canh-bao'
     },
     {
       id: 3,
-      type: 'success',
-      title: 'Daily Target Achieved',
-      message: 'Revenue target reached for Tokyo Sushi Bar',
-      time: '1 hour ago',
-      priority: 'low'
+      type: 'nhan-vien',
+      title: 'Nhân viên chấm công',
+      description: 'Nguyễn Văn A đã chấm công ca sáng',
+      time: '1 giờ trước',
+      status: 'thanh-cong'
+    },
+    {
+      id: 4,
+      type: 'giao-hang',
+      title: 'Giao hàng hoàn thành',
+      description: 'Đơn #12340 đã được giao thành công',
+      time: '2 giờ trước',
+      status: 'thanh-cong'
     }
   ];
 
-  // Quick actions
+  // Quick Actions
   const quickActions = [
     {
-      title: 'Create New Order',
-      description: 'Add manual order entry',
+      title: 'Tạo đơn hàng mới',
+      description: 'Thêm đơn hàng cho khách hàng',
       icon: ShoppingCart,
       color: 'blue',
-      action: () => console.log('Create order')
+      link: '/orders'
     },
     {
-      title: 'Add New Product',
-      description: 'Expand menu catalog',
-      icon: Package,
-      color: 'green',
-      action: () => console.log('Add product')
-    },
-    {
-      title: 'Staff Schedule',
-      description: 'Manage team shifts',
+      title: 'Quản lý nhân viên',
+      description: 'Xem và quản lý nhân viên',
       icon: Users,
       color: 'purple',
-      action: () => console.log('Staff schedule')
+      link: '/hr'
     },
     {
-      title: 'Inventory Check',
-      description: 'Review stock levels',
-      icon: AlertTriangle,
+      title: 'Kiểm tra kho hàng',
+      description: 'Theo dõi tồn kho và nhập hàng',
+      icon: Package,
+      color: 'green',
+      link: '/warehouse'
+    },
+    {
+      title: 'Báo cáo doanh thu',
+      description: 'Xem báo cáo và thống kê',
+      icon: BarChart3,
       color: 'orange',
-      action: () => console.log('Inventory check')
+      link: '/brands'
     }
   ];
 
-  // Auto-refresh data every 30 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRefreshKey(prev => prev + 1);
-    }, 30000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const orderColumns = [
+  // Performance Data
+  const performanceData = [
     {
-      key: 'id',
-      header: 'Mã đơn',
-      render: (value) => <span className="font-medium">{value}</span>
+      title: 'Flyfood Central',
+      revenue: '850M VNĐ',
+      orders: 420,
+      growth: '+15.2%',
+      status: 'xuat-sac'
     },
     {
-      key: 'restaurantName',
-      header: 'Nhà hàng'
+      title: 'Flyfood Express',
+      revenue: '620M VNĐ',
+      orders: 315,
+      growth: '+8.7%',
+      status: 'tot'
     },
     {
-      key: 'customerName',
-      header: 'Khách hàng'
+      title: 'Flyfood Deluxe',
+      revenue: '1.2B VNĐ',
+      orders: 280,
+      growth: '+22.1%',
+      status: 'xuat-sac'
     },
     {
-      key: 'totalAmount',
-      header: 'Tổng tiền',
-      render: (value) => new Intl.NumberFormat('vi-VN', {
-        style: 'currency',
-        currency: 'VND'
-      }).format(value)
-    },
-    {
-      key: 'status',
-      header: 'Trạng thái',
-      render: (value) => {
-        const status = orderStatuses[value];
-        const variants = {
-          blue: 'info',
-          yellow: 'warning',
-          purple: 'secondary',
-          green: 'success',
-          red: 'danger'
-        };
-        return (
-          <Badge variant={variants[status.color]}>
-            {status.label}
-          </Badge>
-        );
-      }
+      title: 'Flyfood Cafe',
+      revenue: '380M VNĐ',
+      orders: 195,
+      growth: '+5.3%',
+      status: 'trung-binh'
     }
   ];
 
-  const restaurantColumns = [
-    {
-      key: 'name',
-      header: 'Nhà hàng',
-      render: (value) => <span className="font-medium">{value}</span>
-    },
-    {
-      key: 'orders',
-      header: 'Đơn hàng',
-      render: (value) => new Intl.NumberFormat('vi-VN').format(value)
-    },
-    {
-      key: 'revenue',
-      header: 'Doanh thu',
-      render: (value) => new Intl.NumberFormat('vi-VN', {
-        style: 'currency',
-        currency: 'VND'
-      }).format(value)
-    },
-    {
-      key: 'growth',
-      header: 'Tăng trưởng',
-      render: (value) => (
-        <span className={`font-medium ${value > 0 ? 'text-green-600' : 'text-red-600'}`}>
-          {value > 0 ? '+' : ''}{value}%
-        </span>
-      )
+  const getStatusColor = (status) => {
+    switch (status) {
+      case 'xuat-sac': return 'text-green-600 bg-green-100';
+      case 'tot': return 'text-blue-600 bg-blue-100';
+      case 'trung-binh': return 'text-yellow-600 bg-yellow-100';
+      case 'canh-bao': return 'text-red-600 bg-red-100';
+      default: return 'text-gray-600 bg-gray-100';
     }
-  ];
+  };
+
+  const getActivityIcon = (type) => {
+    switch (type) {
+      case 'don-hang': return ShoppingCart;
+      case 'kho-hang': return Package;
+      case 'nhan-vien': return Users;
+      case 'giao-hang': return Truck;
+      default: return Bell;
+    }
+  };
+
+  const getActivityColor = (status) => {
+    switch (status) {
+      case 'moi': return 'text-blue-600 bg-blue-100';
+      case 'canh-bao': return 'text-yellow-600 bg-yellow-100';
+      case 'thanh-cong': return 'text-green-600 bg-green-100';
+      default: return 'text-gray-600 bg-gray-100';
+    }
+  };
 
   return (
-    <div className="space-y-6 p-6">
-      {/* Header with Brand Switcher */}
-      <div className="flex items-center justify-between">
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-          <p className="text-gray-600 mt-1">
-            Welcome back! Here's what's happening with your business today.
-          </p>
+          <h1 className="text-2xl font-bold text-gray-900">Tổng quan hệ thống</h1>
+          <p className="text-gray-600 mt-1">Chào mừng trở lại! Đây là tổng quan về hoạt động kinh doanh của bạn.</p>
         </div>
-        
-        <div className="flex items-center space-x-4">
-          {/* Time Filter */}
-          <div className="flex items-center space-x-2">
-            <Filter className="w-4 h-4 text-gray-400" />
-            <select
-              value={timeFilter}
-              onChange={(e) => setTimeFilter(e.target.value)}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            >
-              <option value="today">Today</option>
-              <option value="week">This Week</option>
-              <option value="month">This Month</option>
-              <option value="quarter">This Quarter</option>
-            </select>
-          </div>
-          
-          {/* Brand Switcher */}
-          <BrandSwitcher
-            currentBrand={currentBrand}
-            onBrandChange={onBrandChange}
-            compact={true}
-          />
-          
-          {/* Refresh Button */}
-          <button
-            onClick={() => setRefreshKey(prev => prev + 1)}
-            className="p-2 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100"
-            title="Refresh Data"
+        <div className="flex items-center space-x-3 mt-4 sm:mt-0">
+          <select 
+            value={selectedPeriod}
+            onChange={(e) => setSelectedPeriod(e.target.value)}
+            className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
-            <Activity className="w-5 h-5" />
+            <option value="hom-nay">Hôm nay</option>
+            <option value="tuan-nay">Tuần này</option>
+            <option value="thang-nay">Tháng này</option>
+            <option value="nam-nay">Năm này</option>
+          </select>
+          <button className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+            <Calendar className="w-4 h-4" />
+            <span>Xuất báo cáo</span>
           </button>
         </div>
       </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <KPICard
-          title="Total Revenue"
-          value={stats.totalRevenue}
-          change={stats.growthRate.revenue}
-          trend="up"
-          format="currency"
-          icon={DollarSign}
-          color="green"
-          onClick={() => console.log('Revenue drill-down')}
-        />
-        
-        <KPICard
-          title="Total Orders"
-          value={stats.totalOrders}
-          change={stats.growthRate.orders}
-          trend="up"
-          format="number"
-          icon={ShoppingCart}
-          color="blue"
-          onClick={() => console.log('Orders drill-down')}
-        />
-        
-        <KPICard
-          title="Active Restaurants"
-          value={stats.activeRestaurants}
-          change={stats.growthRate.restaurants}
-          trend="neutral"
-          format="number"
-          icon={Building2}
-          color="purple"
-          onClick={() => console.log('Restaurants drill-down')}
-        />
-        
-        <KPICard
-          title="Avg Order Value"
-          value={stats.averageOrderValue}
-          change={stats.growthRate.averageOrder}
-          trend="up"
-          format="currency"
-          icon={TrendingUp}
-          color="orange"
-          onClick={() => console.log('AOV drill-down')}
-        />
+        {kpiData.map((kpi, index) => {
+          const Icon = kpi.icon;
+          return (
+            <div key={index} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-600">{kpi.title}</p>
+                  <p className="text-2xl font-bold text-gray-900 mt-2">{kpi.value}</p>
+                  <div className="flex items-center mt-2">
+                    {kpi.changeType === 'positive' ? (
+                      <ArrowUpRight className="w-4 h-4 text-green-600" />
+                    ) : kpi.changeType === 'negative' ? (
+                      <ArrowDownRight className="w-4 h-4 text-red-600" />
+                    ) : null}
+                    <span className={`text-sm font-medium ${
+                      kpi.changeType === 'positive' ? 'text-green-600' : 
+                      kpi.changeType === 'negative' ? 'text-red-600' : 'text-gray-600'
+                    }`}>
+                      {kpi.change}
+                    </span>
+                    <span className="text-sm text-gray-500 ml-1">so với hôm qua</span>
+                  </div>
+                </div>
+                <div className={`p-3 rounded-lg bg-${kpi.color}-100`}>
+                  <Icon className={`w-6 h-6 text-${kpi.color}-600`} />
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
-      {/* Order Status Pipeline */}
-      <OrderStatusPipeline
-        orders={recentOrders}
-        onStatusChange={(orderId, newStatus) => console.log('Status change:', orderId, newStatus)}
-        onOrderClick={(order) => console.log('Order clicked:', order)}
-        showFilters={true}
-      />
-
-      {/* Quick Actions & Alerts Row */}
+      {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Quick Actions */}
+        {/* Performance by Brand */}
         <div className="lg:col-span-2">
-          <Card title="Quick Actions">
-            <div className="grid grid-cols-2 gap-4">
-              {quickActions.map((action, index) => {
-                const Icon = action.icon;
-                const colorClasses = {
-                  blue: 'bg-blue-50 text-blue-600 border-blue-200',
-                  green: 'bg-green-50 text-green-600 border-green-200',
-                  purple: 'bg-purple-50 text-purple-600 border-purple-200',
-                  orange: 'bg-orange-50 text-orange-600 border-orange-200'
-                };
-                
-                return (
-                  <button
-                    key={index}
-                    onClick={action.action}
-                    className={`p-4 rounded-lg border-2 border-dashed transition-all hover:shadow-md ${colorClasses[action.color]}`}
-                  >
-                    <Icon className="w-8 h-8 mb-2" />
-                    <div className="text-left">
-                      <div className="font-semibold text-gray-900">{action.title}</div>
-                      <div className="text-sm text-gray-600">{action.description}</div>
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-lg font-semibold text-gray-900">Hiệu suất theo thương hiệu</h3>
+              <Link to="/brands" className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                Xem tất cả →
+              </Link>
+            </div>
+            <div className="space-y-4">
+              {performanceData.map((brand, index) => (
+                <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                      <Building2 className="w-5 h-5 text-blue-600" />
                     </div>
-                  </button>
+                    <div>
+                      <h4 className="font-medium text-gray-900">{brand.title}</h4>
+                      <p className="text-sm text-gray-600">{brand.orders} đơn hàng</p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-semibold text-gray-900">{brand.revenue}</p>
+                    <div className="flex items-center space-x-2">
+                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(brand.status)}`}>
+                        {brand.growth}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Recent Activities */}
+        <div>
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-lg font-semibold text-gray-900">Hoạt động gần đây</h3>
+              <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                Xem tất cả →
+              </button>
+            </div>
+            <div className="space-y-4">
+              {recentActivities.map((activity) => {
+                const Icon = getActivityIcon(activity.type);
+                return (
+                  <div key={activity.id} className="flex items-start space-x-3">
+                    <div className={`p-2 rounded-lg ${getActivityColor(activity.status)}`}>
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-gray-900">{activity.title}</p>
+                      <p className="text-sm text-gray-600">{activity.description}</p>
+                      <p className="text-xs text-gray-400 mt-1">{activity.time}</p>
+                    </div>
+                  </div>
                 );
               })}
             </div>
-          </Card>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <h3 className="text-lg font-semibold text-gray-900 mb-6">Thao tác nhanh</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {quickActions.map((action, index) => {
+            const Icon = action.icon;
+            return (
+              <Link
+                key={index}
+                to={action.link}
+                className="flex items-center space-x-3 p-4 border border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-colors group"
+              >
+                <div className={`p-2 rounded-lg bg-${action.color}-100 group-hover:bg-${action.color}-200 transition-colors`}>
+                  <Icon className={`w-5 h-5 text-${action.color}-600`} />
+                </div>
+                <div>
+                  <h4 className="font-medium text-gray-900 group-hover:text-blue-900">{action.title}</h4>
+                  <p className="text-sm text-gray-600">{action.description}</p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* System Status */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="flex items-center space-x-3 mb-4">
+            <div className="p-2 bg-green-100 rounded-lg">
+              <CheckCircle className="w-5 h-5 text-green-600" />
+            </div>
+            <h3 className="font-semibold text-gray-900">Trạng thái hệ thống</h3>
+          </div>
+          <p className="text-sm text-gray-600 mb-3">Tất cả dịch vụ đang hoạt động bình thường</p>
+          <div className="space-y-2">
+            <div className="flex justify-between items-center">
+              <span className="text-sm text-gray-600">API Server</span>
+              <span className="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full">Hoạt động</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-sm text-gray-600">Database</span>
+              <span className="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full">Hoạt động</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-sm text-gray-600">Payment Gateway</span>
+              <span className="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full">Hoạt động</span>
+            </div>
+          </div>
         </div>
 
-        {/* Alerts & Notifications */}
-        <Card title="Recent Alerts" icon={Bell}>
-          <div className="space-y-3">
-            {alerts.map((alert) => {
-              const alertColors = {
-                warning: 'bg-yellow-50 border-yellow-200 text-yellow-800',
-                info: 'bg-blue-50 border-blue-200 text-blue-800',
-                success: 'bg-green-50 border-green-200 text-green-800'
-              };
-              
-              return (
-                <div
-                  key={alert.id}
-                  className={`p-3 rounded-lg border ${alertColors[alert.type]}`}
-                >
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="font-medium text-sm">{alert.title}</div>
-                      <div className="text-xs mt-1 opacity-80">{alert.message}</div>
-                    </div>
-                    <div className="text-xs opacity-60 ml-2">{alert.time}</div>
-                  </div>
-                </div>
-              );
-            })}
-            
-            <button className="w-full text-sm text-blue-600 hover:text-blue-700 py-2">
-              View All Notifications
-            </button>
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="flex items-center space-x-3 mb-4">
+            <div className="p-2 bg-yellow-100 rounded-lg">
+              <AlertTriangle className="w-5 h-5 text-yellow-600" />
+            </div>
+            <h3 className="font-semibold text-gray-900">Cảnh báo</h3>
           </div>
-        </Card>
+          <p className="text-sm text-gray-600 mb-3">2 cảnh báo cần xử lý</p>
+          <div className="space-y-2">
+            <div className="p-2 bg-yellow-50 rounded border-l-2 border-yellow-400">
+              <p className="text-sm font-medium text-yellow-800">Tồn kho thấp</p>
+              <p className="text-xs text-yellow-600">Thịt bò tại Flyfood Express</p>
+            </div>
+            <div className="p-2 bg-red-50 rounded border-l-2 border-red-400">
+              <p className="text-sm font-medium text-red-800">Giao hàng trễ</p>
+              <p className="text-xs text-red-600">Đơn #12338 quá 30 phút</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="flex items-center space-x-3 mb-4">
+            <div className="p-2 bg-blue-100 rounded-lg">
+              <Clock className="w-5 h-5 text-blue-600" />
+            </div>
+            <h3 className="font-semibold text-gray-900">Lịch hôm nay</h3>
+          </div>
+          <p className="text-sm text-gray-600 mb-3">3 sự kiện đã lên lịch</p>
+          <div className="space-y-2">
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+              <span className="text-sm text-gray-700">09:00 - Họp nhóm quản lý</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+              <span className="text-sm text-gray-700">14:00 - Kiểm tra kho hàng</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+              <span className="text-sm text-gray-700">16:30 - Đào tạo nhân viên</span>
+            </div>
+          </div>
+        </div>
       </div>
-
-      {/* Performance Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Revenue Trend */}
-        <Card title="Revenue Trend" className="lg:col-span-2">
-          <div className="h-64 flex items-end justify-between space-x-2 px-4">
-            {revenueData.slice(-7).map((item, index) => {
-              const maxRevenue = Math.max(...revenueData.map(d => d.revenue));
-              const height = (item.revenue / maxRevenue) * 200;
-              
-              return (
-                <div key={index} className="flex-1 flex flex-col items-center">
-                  <div className="relative group">
-                    <div 
-                      className="w-full bg-gradient-to-t from-blue-500 to-blue-400 rounded-t-sm transition-all hover:from-blue-600 hover:to-blue-500 cursor-pointer"
-                      style={{ height: `${height}px` }}
-                    />
-                    {/* Tooltip */}
-                    <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                      {new Intl.NumberFormat('vi-VN', {
-                        style: 'currency',
-                        currency: 'VND',
-                        notation: 'compact'
-                      }).format(item.revenue)}
-                    </div>
-                  </div>
-                  <span className="text-xs text-gray-600 mt-2">{item.month}</span>
-                </div>
-              );
-            })}
-          </div>
-          <div className="mt-4 flex items-center justify-between text-sm text-gray-600">
-            <span>Last 7 months</span>
-            <span className="text-green-600 font-medium">↗ 12.5% growth</span>
-          </div>
-        </Card>
-
-        {/* Top Performing Items */}
-        <Card title="Top Dishes">
-          <div className="space-y-3">
-            {popularDishes.slice(0, 5).map((dish, index) => (
-              <div key={index} className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
-                    index === 0 ? 'bg-yellow-100 text-yellow-800' :
-                    index === 1 ? 'bg-gray-100 text-gray-800' :
-                    index === 2 ? 'bg-orange-100 text-orange-800' :
-                    'bg-blue-100 text-blue-800'
-                  }`}>
-                    {index + 1}
-                  </div>
-                  <div>
-                    <div className="font-medium text-sm">{dish.name}</div>
-                    <div className="text-xs text-gray-500">{dish.restaurant}</div>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <div className="text-sm font-medium">{dish.orders}</div>
-                  <div className="text-xs text-gray-500">orders</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
-      </div>
-
-      {/* Analytics Tables */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Order Status Distribution */}
-        <Card title="Order Status Distribution">
-          <div className="space-y-4">
-            {orderDistribution.map((item) => {
-              const status = orderStatuses[item.status];
-              const variants = {
-                blue: 'info',
-                yellow: 'warning',
-                purple: 'secondary',
-                green: 'success',
-                red: 'danger'
-              };
-              
-              return (
-                <div key={item.status} className="flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                    <Badge variant={variants[status.color]} size="sm">
-                      {status.label}
-                    </Badge>
-                    <span className="text-sm text-gray-600">{item.count} orders</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-24 bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-blue-500 h-2 rounded-full transition-all" 
-                        style={{ width: `${item.percentage}%` }}
-                      />
-                    </div>
-                    <span className="text-sm font-medium text-gray-900">
-                      {item.percentage}%
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </Card>
-
-        {/* Top Restaurants Performance */}
-        <Card title="Restaurant Performance">
-          <Table columns={restaurantColumns} data={topRestaurants} />
-        </Card>
-      </div>
-
-      {/* Recent Orders */}
-      <Card title="Đơn hàng gần đây">
-        <Table columns={orderColumns} data={recentOrders} />
-      </Card>
     </div>
   );
 };

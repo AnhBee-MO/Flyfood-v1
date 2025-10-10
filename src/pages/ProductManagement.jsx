@@ -22,14 +22,15 @@ import {
   BarChart3,
   Tag,
   Zap,
-  Award
+  Award,
+  AlertTriangle
 } from 'lucide-react';
 
 const ProductManagement = () => {
   const [activeTab, setActiveTab] = useState('products');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [selectedBrand, setSelectedBrand] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState('tat-ca');
+  const [selectedBrand, setSelectedBrand] = useState('tat-ca');
 
   // Sample products data
   const products = [
@@ -37,21 +38,21 @@ const ProductManagement = () => {
       id: 1,
       name: 'Big Mac Burger',
       brand: 'McDonald\'s',
-      category: 'Burgers',
+      category: 'Burger',
       price: 89000,
       cost: 45000,
       margin: 49.4,
       image: '/api/placeholder/150/150',
-      description: 'Two all-beef patties, special sauce, lettuce, cheese, pickles, onions on a sesame seed bun.',
-      ingredients: ['Beef Patty', 'Special Sauce', 'Lettuce', 'Cheese', 'Pickles', 'Onions', 'Sesame Bun'],
+      description: 'Hai miếng thịt bò, sốt đặc biệt, rau xà lách, phô mai, dưa chua, hành tây trên bánh mì vừng.',
+      ingredients: ['Thịt Bò', 'Sốt Đặc Biệt', 'Rau Xà Lách', 'Phô Mai', 'Dưa Chua', 'Hành Tây', 'Bánh Mì Vừng'],
       preparationTime: 8,
-      difficulty: 'Medium',
+      difficulty: 'Trung bình',
       calories: 563,
       rating: 4.8,
       totalOrders: 2456,
       revenue: 218584000,
-      status: 'active',
-      allergens: ['Gluten', 'Dairy', 'Sesame'],
+      status: 'hoat-dong',
+      allergens: ['Gluten', 'Sữa', 'Vừng'],
       nutritionFacts: {
         protein: 25,
         carbs: 45,
@@ -62,23 +63,23 @@ const ProductManagement = () => {
     },
     {
       id: 2,
-      name: 'Margherita Pizza',
+      name: 'Pizza Margherita',
       brand: 'Pizza Hut',
       category: 'Pizza',
       price: 159000,
       cost: 65000,
       margin: 59.1,
       image: '/api/placeholder/150/150',
-      description: 'Classic pizza with tomato sauce, mozzarella cheese, and fresh basil.',
-      ingredients: ['Pizza Dough', 'Tomato Sauce', 'Mozzarella', 'Fresh Basil', 'Olive Oil'],
+      description: 'Pizza cổ điển với sốt cà chua, phô mai mozzarella và lá húng quế tươi.',
+      ingredients: ['Bột Pizza', 'Sốt Cà Chua', 'Mozzarella', 'Húng Quế Tươi', 'Dầu Olive'],
       preparationTime: 15,
-      difficulty: 'Easy',
+      difficulty: 'Dễ',
       calories: 285,
       rating: 4.6,
       totalOrders: 1834,
       revenue: 291606000,
-      status: 'active',
-      allergens: ['Gluten', 'Dairy'],
+      status: 'hoat-dong',
+      allergens: ['Gluten', 'Sữa'],
       nutritionFacts: {
         protein: 12,
         carbs: 36,
@@ -89,22 +90,22 @@ const ProductManagement = () => {
     },
     {
       id: 3,
-      name: 'Crispy Chicken',
+      name: 'Gà Giòn',
       brand: 'KFC',
-      category: 'Chicken',
+      category: 'Gà',
       price: 75000,
       cost: 35000,
       margin: 53.3,
       image: '/api/placeholder/150/150',
-      description: 'Crispy fried chicken with 11 herbs and spices.',
-      ingredients: ['Chicken Breast', 'Flour', 'Secret Spices', 'Oil'],
+      description: 'Gà rán giòn với 11 loại thảo mộc và gia vị.',
+      ingredients: ['Ức Gà', 'Bột Mì', 'Gia Vị Bí Mật', 'Dầu'],
       preparationTime: 12,
-      difficulty: 'Medium',
+      difficulty: 'Trung bình',
       calories: 320,
       rating: 4.7,
       totalOrders: 3245,
       revenue: 243375000,
-      status: 'active',
+      status: 'hoat-dong',
       allergens: ['Gluten'],
       nutritionFacts: {
         protein: 28,
@@ -126,12 +127,12 @@ const ProductManagement = () => {
       description: 'Traditional Vietnamese noodle soup with beef and herbs.',
       ingredients: ['Rice Noodles', 'Beef Broth', 'Beef Slices', 'Onions', 'Herbs'],
       preparationTime: 10,
-      difficulty: 'Easy',
+      difficulty: 'Dễ',
       calories: 350,
       rating: 4.9,
       totalOrders: 1567,
       revenue: 101855000,
-      status: 'active',
+      status: 'hoat-dong',
       allergens: [],
       nutritionFacts: {
         protein: 20,
@@ -153,12 +154,12 @@ const ProductManagement = () => {
       description: 'Vanilla ice cream topped with chocolate sauce and whipped cream.',
       ingredients: ['Vanilla Ice Cream', 'Chocolate Sauce', 'Whipped Cream', 'Cherry'],
       preparationTime: 3,
-      difficulty: 'Easy',
+      difficulty: 'Dễ',
       calories: 280,
       rating: 4.5,
       totalOrders: 987,
       revenue: 44415000,
-      status: 'active',
+      status: 'hoat-dong',
       allergens: ['Dairy'],
       nutritionFacts: {
         protein: 5,
@@ -180,7 +181,7 @@ const ProductManagement = () => {
       prepTime: 8,
       cookTime: 5,
       totalTime: 13,
-      difficulty: 'Medium',
+      difficulty: 'Trung bình',
       instructions: [
         'Toast the sesame seed bun halves',
         'Cook the beef patties on the grill for 2-3 minutes each side',
@@ -212,26 +213,26 @@ const ProductManagement = () => {
     const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          product.description.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
-    const matchesBrand = selectedBrand === 'all' || product.brand === selectedBrand;
+    const matchesCategory = selectedCategory === 'tat-ca' || product.category === selectedCategory;
+    const matchesBrand = selectedBrand === 'tat-ca' || product.brand === selectedBrand;
     
     return matchesSearch && matchesCategory && matchesBrand;
   });
 
   const getDifficultyColor = (difficulty) => {
     switch (difficulty) {
-      case 'Easy': return 'bg-green-100 text-green-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Hard': return 'bg-red-100 text-red-800';
+      case 'Dễ': return 'bg-green-100 text-green-800';
+      case 'Trung bình': return 'bg-yellow-100 text-yellow-800';
+      case 'Khó': return 'bg-red-100 text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'active': return 'bg-green-100 text-green-800';
-      case 'inactive': return 'bg-gray-100 text-gray-800';
-      case 'discontinued': return 'bg-red-100 text-red-800';
+      case 'hoat-dong': return 'bg-green-100 text-green-800';
+      case 'khong-hoat-dong': return 'bg-gray-100 text-gray-800';
+      case 'ngung-ban': return 'bg-red-100 text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -247,22 +248,22 @@ const ProductManagement = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Product Management</h1>
-          <p className="text-gray-600 mt-2">Product catalog and recipe management</p>
+          <h1 className="text-3xl font-bold text-gray-900">Quản lý sản phẩm</h1>
+          <p className="text-gray-600 mt-2">Danh mục sản phẩm và quản lý công thức</p>
         </div>
         
         <div className="flex items-center space-x-3">
           <button className="flex items-center space-x-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
             <FileText className="w-4 h-4" />
-            <span>Export Menu</span>
+            <span>Xuất menu</span>
           </button>
           <button className="flex items-center space-x-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
             <BarChart3 className="w-4 h-4" />
-            <span>Analytics</span>
+            <span>Phân tích</span>
           </button>
           <button className="flex items-center space-x-2 px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors">
             <Plus className="w-4 h-4" />
-            <span>Add Product</span>
+            <span>Thêm sản phẩm</span>
           </button>
         </div>
       </div>
@@ -272,7 +273,7 @@ const ProductManagement = () => {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Total Products</p>
+              <p className="text-sm text-gray-600">Tổng sản phẩm</p>
               <p className="text-2xl font-bold text-gray-900">{totalProducts}</p>
             </div>
             <Package className="w-8 h-8 text-blue-600" />
@@ -282,7 +283,7 @@ const ProductManagement = () => {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Avg Rating</p>
+              <p className="text-sm text-gray-600">Đánh giá TB</p>
               <p className="text-2xl font-bold text-yellow-600">{avgRating.toFixed(1)}</p>
             </div>
             <Star className="w-8 h-8 text-yellow-600" />
@@ -292,7 +293,7 @@ const ProductManagement = () => {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Total Revenue</p>
+              <p className="text-sm text-gray-600">Tổng doanh thu</p>
               <p className="text-2xl font-bold text-green-600">
                 {new Intl.NumberFormat('vi-VN', {
                   style: 'currency',
@@ -308,7 +309,7 @@ const ProductManagement = () => {
         <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Avg Margin</p>
+              <p className="text-sm text-gray-600">Lợi nhuận TB</p>
               <p className="text-2xl font-bold text-purple-600">{avgMargin.toFixed(1)}%</p>
             </div>
             <TrendingUp className="w-8 h-8 text-purple-600" />
@@ -328,7 +329,7 @@ const ProductManagement = () => {
                   : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
             >
-              Product Catalog
+              Danh mục sản phẩm
             </button>
             <button
               onClick={() => setActiveTab('recipes')}
@@ -338,7 +339,7 @@ const ProductManagement = () => {
                   : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
             >
-              Recipe Management
+              Quản lý công thức
             </button>
           </nav>
         </div>
@@ -352,7 +353,7 @@ const ProductManagement = () => {
                   <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
                   <input
                     type="text"
-                    placeholder="Search products..."
+                    placeholder="Tìm kiếm sản phẩm..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
@@ -364,7 +365,7 @@ const ProductManagement = () => {
                   onChange={(e) => setSelectedCategory(e.target.value)}
                   className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 >
-                  <option value="all">All Categories</option>
+                  <option value="tat-ca">Tất cả danh mục</option>
                   {categories.map(category => (
                     <option key={category} value={category}>{category}</option>
                   ))}
@@ -375,7 +376,7 @@ const ProductManagement = () => {
                   onChange={(e) => setSelectedBrand(e.target.value)}
                   className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 >
-                  <option value="all">All Brands</option>
+                  <option value="tat-ca">Tất cả thương hiệu</option>
                   {brands.map(brand => (
                     <option key={brand} value={brand}>{brand}</option>
                   ))}
@@ -420,7 +421,7 @@ const ProductManagement = () => {
 
                       <div className="grid grid-cols-2 gap-4 mb-3">
                         <div>
-                          <p className="text-xs text-gray-500">Price</p>
+                          <p className="text-xs text-gray-500">Giá</p>
                           <p className="text-sm font-medium">
                             {new Intl.NumberFormat('vi-VN', {
                               style: 'currency',
@@ -429,16 +430,16 @@ const ProductManagement = () => {
                           </p>
                         </div>
                         <div>
-                          <p className="text-xs text-gray-500">Margin</p>
+                          <p className="text-xs text-gray-500">Lợi nhuận</p>
                           <p className="text-sm font-medium text-green-600">{product.margin}%</p>
                         </div>
                         <div>
-                          <p className="text-xs text-gray-500">Orders</p>
+                          <p className="text-xs text-gray-500">Đơn hàng</p>
                           <p className="text-sm font-medium">{product.totalOrders.toLocaleString()}</p>
                         </div>
                         <div>
-                          <p className="text-xs text-gray-500">Prep Time</p>
-                          <p className="text-sm font-medium">{product.preparationTime} min</p>
+                          <p className="text-xs text-gray-500">Thời gian chuẩn bị</p>
+                          <p className="text-sm font-medium">{product.preparationTime} phút</p>
                         </div>
                       </div>
 
@@ -454,7 +455,7 @@ const ProductManagement = () => {
 
                       <div className="flex items-center justify-between pt-3 border-t border-gray-200">
                         <div className="text-xs text-gray-500">
-                          Revenue: {new Intl.NumberFormat('vi-VN', {
+                          Doanh thu: {new Intl.NumberFormat('vi-VN', {
                             style: 'currency',
                             currency: 'VND',
                             notation: 'compact'
@@ -485,10 +486,10 @@ const ProductManagement = () => {
           {activeTab === 'recipes' && (
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-gray-900">Recipe Management</h3>
+                <h3 className="text-lg font-semibold text-gray-900">Quản lý công thức</h3>
                 <button className="flex items-center space-x-2 px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors">
                   <Plus className="w-4 h-4" />
-                  <span>Add Recipe</span>
+                  <span>Thêm công thức</span>
                 </button>
               </div>
 
@@ -501,11 +502,11 @@ const ProductManagement = () => {
                         <div className="flex items-center space-x-4 mt-2 text-sm text-gray-600">
                           <div className="flex items-center space-x-1">
                             <Users className="w-4 h-4" />
-                            <span>{recipe.servings} serving(s)</span>
+                            <span>{recipe.servings} khẩu phần</span>
                           </div>
                           <div className="flex items-center space-x-1">
                             <Clock className="w-4 h-4" />
-                            <span>{recipe.totalTime} min total</span>
+                            <span>{recipe.totalTime} phút tổng</span>
                           </div>
                           <span className={`px-2 py-1 rounded-full text-xs font-medium ${getDifficultyColor(recipe.difficulty)}`}>
                             {recipe.difficulty}
@@ -527,7 +528,7 @@ const ProductManagement = () => {
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       <div>
-                        <h4 className="font-medium text-gray-900 mb-3">Ingredients</h4>
+                        <h4 className="font-medium text-gray-900 mb-3">Nguyên liệu</h4>
                         <div className="space-y-2">
                           {recipe.ingredients.map((ingredient, index) => (
                             <div key={index} className="flex items-center justify-between py-2 px-3 bg-gray-50 rounded">
@@ -546,7 +547,7 @@ const ProductManagement = () => {
                             </div>
                           ))}
                           <div className="flex items-center justify-between py-2 px-3 bg-primary-50 rounded font-medium">
-                            <span>Total Cost</span>
+                            <span>Tổng chi phí</span>
                             <span className="text-primary-600">
                               {new Intl.NumberFormat('vi-VN', {
                                 style: 'currency',
@@ -558,7 +559,7 @@ const ProductManagement = () => {
                       </div>
 
                       <div>
-                        <h4 className="font-medium text-gray-900 mb-3">Instructions</h4>
+                        <h4 className="font-medium text-gray-900 mb-3">Hướng dẫn</h4>
                         <div className="space-y-3">
                           {recipe.instructions.map((instruction, index) => (
                             <div key={index} className="flex space-x-3">
@@ -575,7 +576,7 @@ const ProductManagement = () => {
                             <div className="flex items-start space-x-2">
                               <AlertTriangle className="w-4 h-4 text-yellow-600 mt-0.5" />
                               <div>
-                                <p className="text-sm font-medium text-yellow-800">Notes</p>
+                                <p className="text-sm font-medium text-yellow-800">Ghi chú</p>
                                 <p className="text-sm text-yellow-700">{recipe.notes}</p>
                               </div>
                             </div>

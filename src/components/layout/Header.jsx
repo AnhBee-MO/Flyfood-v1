@@ -2,16 +2,16 @@ import React, { useState } from 'react';
 import { Search, Bell, User, ChevronDown, Settings, LogOut, Menu } from 'lucide-react';
 import { brands } from '../../data/brands';
 
-const Header = ({ currentBrand, onBrandChange, onToggleSidebar, sidebarCollapsed }) => {
+const Header = ({ currentBrand, onBrandChange, onToggleSidebar }) => {
   const [showBrandDropdown, setShowBrandDropdown] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
   const notifications = [
-    { id: 1, title: 'New order received', message: 'Order #12345 from Flyfood Central', time: '2 min ago', unread: true },
-    { id: 2, title: 'Low stock alert', message: 'Beef inventory below threshold', time: '15 min ago', unread: true },
-    { id: 3, title: 'Staff check-in', message: 'John Doe checked in at Flyfood Express', time: '1 hour ago', unread: false },
+    { id: 1, title: 'Đơn hàng mới', message: 'Đơn hàng #12345 từ Flyfood Central', time: '2 phút trước', unread: true },
+    { id: 2, title: 'Cảnh báo tồn kho', message: 'Thịt bò sắp hết hàng', time: '15 phút trước', unread: true },
+    { id: 3, title: 'Nhân viên chấm công', message: 'Nguyễn Văn A đã chấm công tại Flyfood Express', time: '1 giờ trước', unread: false },
   ];
 
   const unreadCount = notifications.filter(n => n.unread).length;
@@ -53,7 +53,7 @@ const Header = ({ currentBrand, onBrandChange, onToggleSidebar, sidebarCollapsed
           {showBrandDropdown && (
             <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
               <div className="px-4 py-2 text-sm font-medium text-gray-700 border-b border-gray-100">
-                Switch Brand
+                Chuyển đổi thương hiệu
               </div>
               {brands.map((brand) => (
                 <button
@@ -74,7 +74,7 @@ const Header = ({ currentBrand, onBrandChange, onToggleSidebar, sidebarCollapsed
                   </div>
                   <div className="text-left flex-1">
                     <div className="font-medium text-gray-900">{brand.name}</div>
-                    <div className="text-xs text-gray-500">{brand.category} • {brand.totalRestaurants} locations</div>
+                    <div className="text-xs text-gray-500">{brand.category} • {brand.totalRestaurants} cửa hàng</div>
                   </div>
                   <div className={`w-2 h-2 rounded-full ${brand.status === 'active' ? 'bg-green-400' : 'bg-gray-300'}`}></div>
                 </button>
@@ -90,7 +90,7 @@ const Header = ({ currentBrand, onBrandChange, onToggleSidebar, sidebarCollapsed
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
           <input
             type="text"
-            placeholder="Search orders, products, employees..."
+            placeholder="Tìm kiếm đơn hàng, sản phẩm, nhân viên..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -118,8 +118,8 @@ const Header = ({ currentBrand, onBrandChange, onToggleSidebar, sidebarCollapsed
           {showNotifications && (
             <div className="absolute top-full right-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
               <div className="px-4 py-2 text-sm font-medium text-gray-700 border-b border-gray-100 flex items-center justify-between">
-                <span>Notifications</span>
-                <span className="text-xs text-blue-600 cursor-pointer hover:underline">Mark all read</span>
+                <span>Thông báo</span>
+                <span className="text-xs text-blue-600 cursor-pointer hover:underline">Đánh dấu đã đọc</span>
               </div>
               <div className="max-h-80 overflow-y-auto">
                 {notifications.map((notification) => (
@@ -136,7 +136,7 @@ const Header = ({ currentBrand, onBrandChange, onToggleSidebar, sidebarCollapsed
                 ))}
               </div>
               <div className="px-4 py-2 border-t border-gray-100">
-                <button className="text-sm text-blue-600 hover:underline">View all notifications</button>
+                <button className="text-sm text-blue-600 hover:underline">Xem tất cả thông báo</button>
               </div>
             </div>
           )}
@@ -152,8 +152,8 @@ const Header = ({ currentBrand, onBrandChange, onToggleSidebar, sidebarCollapsed
               <User className="w-4 h-4 text-gray-600" />
             </div>
             <div className="text-left hidden md:block">
-              <div className="text-sm font-medium text-gray-900">Admin User</div>
-              <div className="text-xs text-gray-500">Super Admin</div>
+              <div className="text-sm font-medium text-gray-900">Quản trị viên</div>
+              <div className="text-xs text-gray-500">Quản trị cấp cao</div>
             </div>
             <ChevronDown className="w-4 h-4 text-gray-400" />
           </button>
@@ -162,16 +162,16 @@ const Header = ({ currentBrand, onBrandChange, onToggleSidebar, sidebarCollapsed
           {showUserDropdown && (
             <div className="absolute top-full right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
               <div className="px-4 py-2 text-sm text-gray-700 border-b border-gray-100">
-                <div className="font-medium">Admin User</div>
+                <div className="font-medium">Quản trị viên</div>
                 <div className="text-xs text-gray-500">admin@flyfood.com</div>
               </div>
               <button className="w-full flex items-center space-x-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
                 <Settings className="w-4 h-4" />
-                <span>Settings</span>
+                <span>Cài đặt</span>
               </button>
               <button className="w-full flex items-center space-x-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
                 <LogOut className="w-4 h-4" />
-                <span>Sign Out</span>
+                <span>Đăng xuất</span>
               </button>
             </div>
           )}

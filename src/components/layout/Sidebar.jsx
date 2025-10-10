@@ -15,75 +15,75 @@ import {
   ChevronRight
 } from 'lucide-react';
 
-const Sidebar = ({ collapsed, onToggle, currentBrand }) => {
+const Sidebar = ({ collapsed, onToggle }) => {
   const location = useLocation();
   
   const menuItems = [
     {
-      name: 'Dashboard',
-      path: '/',
+      name: 'Tổng quan',
+      path: '/dashboard',
       icon: LayoutDashboard,
-      description: 'Overview & Analytics'
+      description: 'Thống kê & Phân tích'
     },
     {
-      name: 'Brand Management',
+      name: 'Quản lý thương hiệu',
       path: '/brands',
       icon: Building2,
-      description: '4 Brand Operations'
+      description: 'Vận hành 4 thương hiệu'
     },
     {
-      name: 'HR Management',
+      name: 'Quản lý nhân sự',
       path: '/hr',
       icon: Users,
-      description: 'Employee & Attendance'
+      description: 'Nhân viên & Chấm công'
     },
     {
-      name: 'Order Management',
+      name: 'Quản lý đơn hàng',
       path: '/orders',
       icon: ShoppingCart,
-      description: '9-Status Pipeline'
+      description: 'Quy trình 9 trạng thái'
     },
     {
-      name: 'Warehouse Management',
+      name: 'Quản lý kho',
       path: '/warehouse',
       icon: Warehouse,
-      description: 'Inventory & Stock'
+      description: 'Tồn kho & Hàng hóa'
     },
     {
-      name: 'Supply Chain',
+      name: 'Chuỗi cung ứng',
       path: '/supply-chain',
       icon: Truck,
-      description: 'Suppliers & Procurement'
+      description: 'Nhà cung cấp & Mua hàng'
     },
     {
-      name: 'Product Management',
+      name: 'Quản lý sản phẩm',
       path: '/products',
       icon: Package,
-      description: 'Catalog & Recipes'
+      description: 'Danh mục & Công thức'
     },
     {
-      name: 'Material Distribution',
-      path: '/material-distribution',
+      name: 'Phân phối nguyên liệu',
+      path: '/materials',
       icon: GitBranch,
-      description: 'Production Workflow'
+      description: 'Quy trình sản xuất'
     },
     {
-      name: 'Team Management',
+      name: 'Quản lý nhóm',
       path: '/teams',
       icon: UserCheck,
-      description: '6 Station Operations'
+      description: 'Vận hành 6 trạm'
     },
     {
-      name: 'Finished Product Processing',
+      name: 'Xử lý thành phẩm',
       path: '/finished-products',
       icon: CheckCircle,
-      description: '14-Step Workflow'
+      description: 'Quy trình 14 bước'
     }
   ];
 
   const isActive = (path) => {
-    if (path === '/') {
-      return location.pathname === '/';
+    if (path === '/dashboard') {
+      return location.pathname === '/' || location.pathname === '/dashboard';
     }
     return location.pathname.startsWith(path);
   };
@@ -101,7 +101,7 @@ const Sidebar = ({ collapsed, onToggle, currentBrand }) => {
             </div>
             <div>
               <h1 className="text-lg font-bold text-gray-900">Flyfood</h1>
-              <p className="text-xs text-gray-500">Management System</p>
+              <p className="text-xs text-gray-500">Hệ thống quản lý</p>
             </div>
           </div>
         )}
@@ -164,8 +164,8 @@ const Sidebar = ({ collapsed, onToggle, currentBrand }) => {
       {!collapsed && (
         <div className="p-4 border-t border-gray-200">
           <div className="text-xs text-gray-500 text-center">
-            <div className="font-medium">Flyfood Management v2.0</div>
-            <div className="mt-1">© 2024 All rights reserved</div>
+            <div className="font-medium">Hệ thống quản lý Flyfood v2.0</div>
+            <div className="mt-1">© 2024 Bản quyền thuộc về</div>
           </div>
         </div>
       )}

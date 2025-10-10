@@ -4,25 +4,25 @@ import Table from '../components/common/Table';
 import Button from '../components/common/Button';
 import Badge from '../components/common/Badge';
 import { getOrders, orderStatuses } from '../data/orders';
-import { getRestaurants } from '../data/restaurants';
+import { restaurants } from '../data/restaurants';
 
 const Orders = () => {
   const [orders] = useState(getOrders());
-  const [restaurants] = useState(getRestaurants());
-  const [selectedStatus, setSelectedStatus] = useState('all');
+  const [restaurantList] = useState(restaurants);
+  const [selectedStatus, setSelectedStatus] = useState('tat-ca');
 
-  const filteredOrders = selectedStatus === 'all' 
+  const filteredOrders = selectedStatus === 'tat-ca' 
     ? orders 
     : orders.filter(order => order.status === selectedStatus);
 
   const statusCounts = {
-    all: orders.length,
-    pending: orders.filter(o => o.status === 'pending').length,
-    confirmed: orders.filter(o => o.status === 'confirmed').length,
-    preparing: orders.filter(o => o.status === 'preparing').length,
-    delivering: orders.filter(o => o.status === 'delivering').length,
-    completed: orders.filter(o => o.status === 'completed').length,
-    cancelled: orders.filter(o => o.status === 'cancelled').length,
+    'tat-ca': orders.length,
+    'cho-xu-ly': orders.filter(o => o.status === 'cho-xu-ly').length,
+    'da-xac-nhan': orders.filter(o => o.status === 'da-xac-nhan').length,
+    'dang-chuan-bi': orders.filter(o => o.status === 'dang-chuan-bi').length,
+    'dang-giao': orders.filter(o => o.status === 'dang-giao').length,
+    'hoan-thanh': orders.filter(o => o.status === 'hoan-thanh').length,
+    'da-huy': orders.filter(o => o.status === 'da-huy').length,
   };
 
   const columns = [
@@ -73,17 +73,17 @@ const Orders = () => {
           <Button size="sm" variant="outline">
             Xem
           </Button>
-          {order.status === 'pending' && (
+          {order.status === 'cho-xu-ly' && (
             <Button size="sm">
               Xác nhận
             </Button>
           )}
-          {order.status === 'confirmed' && (
+          {order.status === 'da-xac-nhan' && (
             <Button size="sm">
               Chuẩn bị
             </Button>
           )}
-          {order.status === 'preparing' && (
+          {order.status === 'dang-chuan-bi' && (
             <Button size="sm">
               Giao hàng
             </Button>
@@ -94,13 +94,13 @@ const Orders = () => {
   ];
 
   const statusTabs = [
-    { key: 'all', label: 'Tất cả', count: statusCounts.all },
-    { key: 'pending', label: 'Chờ xử lý', count: statusCounts.pending },
-    { key: 'confirmed', label: 'Đã xác nhận', count: statusCounts.confirmed },
-    { key: 'preparing', label: 'Đang chuẩn bị', count: statusCounts.preparing },
-    { key: 'delivering', label: 'Đang giao', count: statusCounts.delivering },
-    { key: 'completed', label: 'Hoàn thành', count: statusCounts.completed },
-    { key: 'cancelled', label: 'Đã hủy', count: statusCounts.cancelled },
+    { key: 'tat-ca', label: 'Tất cả', count: statusCounts['tat-ca'] },
+    { key: 'cho-xu-ly', label: 'Chờ xử lý', count: statusCounts['cho-xu-ly'] },
+    { key: 'da-xac-nhan', label: 'Đã xác nhận', count: statusCounts['da-xac-nhan'] },
+    { key: 'dang-chuan-bi', label: 'Đang chuẩn bị', count: statusCounts['dang-chuan-bi'] },
+    { key: 'dang-giao', label: 'Đang giao', count: statusCounts['dang-giao'] },
+    { key: 'hoan-thanh', label: 'Hoàn thành', count: statusCounts['hoan-thanh'] },
+    { key: 'da-huy', label: 'Đã hủy', count: statusCounts['da-huy'] },
   ];
 
   return (
@@ -139,7 +139,7 @@ const Orders = () => {
           </div>
           <select className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
             <option value="">Tất cả nhà hàng</option>
-            {restaurants.map(restaurant => (
+            {restaurantList.map(restaurant => (
               <option key={restaurant.id} value={restaurant.id}>
                 {restaurant.name}
               </option>
