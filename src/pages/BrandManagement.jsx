@@ -335,8 +335,8 @@ const BrandManagement = () => {
 
   return (
     <div className="space-y-6">
-      {/* KPI Dashboard */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* KPI Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {kpiData.map((kpi, index) => {
           const IconComponent = kpi.icon;
           return (

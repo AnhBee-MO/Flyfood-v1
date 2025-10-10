@@ -98,7 +98,7 @@ const MainLayout = () => {
 
         {/* Main Content */}
         <main className="flex-1 overflow-auto">
-          <div className="h-full">
+          <div className="h-full p-4 md:p-6">
             {/* Brand Context Provider */}
             <div 
               className="h-full"

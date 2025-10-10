@@ -82,17 +82,17 @@ const KPICard = ({
 
   return (
     <div
-      className={`card p-6 cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-105 border ${
+      className={`card p-4 cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-105 border ${
         onClick ? 'hover:border-gray-300' : ''
       } ${colorClasses.border}`}
       onClick={onClick}
     >
       <div className="flex items-center justify-between">
         <div className="flex-1">
-          <div className="flex items-center space-x-3 mb-4">
+          <div className="flex items-center space-x-3 mb-3">
             {Icon && (
-              <div className={`w-12 h-12 ${colorClasses.icon} rounded-lg flex items-center justify-center`}>
-                <Icon className="w-6 h-6 text-white" />
+              <div className={`w-10 h-10 ${colorClasses.icon} rounded-lg flex items-center justify-center`}>
+                <Icon className="w-5 h-5 text-white" />
               </div>
             )}
             <div>
@@ -103,9 +103,9 @@ const KPICard = ({
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1">
             <div className="flex items-baseline space-x-2">
-              <span className="text-2xl font-bold text-gray-900">
+              <span className="text-xl font-bold text-gray-900">
                 {formatValue(value)}
               </span>
               {loading && (

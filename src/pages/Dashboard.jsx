@@ -191,21 +191,21 @@ const Dashboard = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Tổng quan hệ thống</h1>
-          <p className="text-gray-600 mt-1">Chào mừng trở lại! Đây là tổng quan về hoạt động kinh doanh của bạn.</p>
+          <h1 className="text-xl font-bold text-gray-900">Tổng quan hệ thống</h1>
+          <p className="text-gray-600 mt-1 text-sm">Chào mừng trở lại! Đây là tổng quan về hoạt động kinh doanh của bạn.</p>
         </div>
         <div className="flex items-center space-x-3 mt-4 sm:mt-0">
           <select 
             value={selectedPeriod}
             onChange={(e) => setSelectedPeriod(e.target.value)}
-            className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
           >
             <option value="hom-nay">Hôm nay</option>
             <option value="tuan-nay">Tuần này</option>
             <option value="thang-nay">Tháng này</option>
             <option value="nam-nay">Năm này</option>
           </select>
-          <button className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+          <button className="flex items-center space-x-2 px-3 py-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm">
             <Calendar className="w-4 h-4" />
             <span>Xuất báo cáo</span>
           </button>
@@ -213,15 +213,15 @@ const Dashboard = () => {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {kpiData.map((kpi, index) => {
           const Icon = kpi.icon;
           return (
-            <div key={index} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div key={index} className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-gray-600">{kpi.title}</p>
-                  <p className="text-2xl font-bold text-gray-900 mt-2">{kpi.value}</p>
+                  <p className="text-xl font-bold text-gray-900 mt-2">{kpi.value}</p>
                   <div className="flex items-center mt-2">
                     {kpi.changeType === 'positive' ? (
                       <ArrowUpRight className="w-4 h-4 text-green-600" />
@@ -237,8 +237,8 @@ const Dashboard = () => {
                     <span className="text-sm text-gray-500 ml-1">so với hôm qua</span>
                   </div>
                 </div>
-                <div className={`p-3 rounded-lg bg-${kpi.color}-100`}>
-                  <Icon className={`w-6 h-6 text-${kpi.color}-600`} />
+                <div className={`p-2.5 rounded-lg bg-${kpi.color}-100`}>
+                  <Icon className={`w-5 h-5 text-${kpi.color}-600`} />
                 </div>
               </div>
             </div>
@@ -339,7 +339,7 @@ const Dashboard = () => {
       </div>
 
       {/* System Status */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
           <div className="flex items-center space-x-3 mb-4">
             <div className="p-2 bg-green-100 rounded-lg">

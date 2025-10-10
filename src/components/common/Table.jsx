@@ -9,7 +9,7 @@ const Table = ({ columns, data, className = "" }) => {
             {columns.map((column, index) => (
               <th
                 key={index}
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
               >
                 {column.header}
               </th>
@@ -20,7 +20,7 @@ const Table = ({ columns, data, className = "" }) => {
           {data.map((row, rowIndex) => (
             <tr key={rowIndex} className="hover:bg-gray-50">
               {columns.map((column, colIndex) => (
-                <td key={colIndex} className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td key={colIndex} className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">
                   {column.render ? column.render(row[column.key], row) : row[column.key]}
                 </td>
               ))}

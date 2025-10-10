@@ -196,7 +196,7 @@ const FinishedProductProcessing = () => {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <StatCard
           title="Tổng số lô"
           value={stats.totalBatches}
@@ -317,7 +317,7 @@ const FinishedProductProcessing = () => {
       </Card>
 
       {/* Quick Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <Card>
           <div className="p-6">
             <div className="flex items-center gap-3 mb-4">

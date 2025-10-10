@@ -6,7 +6,7 @@ import Badge from '../components/common/Badge';
 import { getOrders, orderStatuses } from '../data/orders';
 import { restaurants } from '../data/restaurants';
 
-const Orders = () => {
+const OrderManagement = () => {
   const [orders] = useState(getOrders());
   const [restaurantList] = useState(restaurants);
   const [selectedStatus, setSelectedStatus] = useState('tat-ca');
@@ -198,4 +198,4 @@ const Orders = () => {
   );
 };
 
-export default Orders;
+export default OrderManagement;

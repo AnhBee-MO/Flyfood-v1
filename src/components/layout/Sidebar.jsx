@@ -91,7 +91,9 @@ const Sidebar = ({ collapsed, onToggle }) => {
   return (
     <aside className={`bg-white border-r border-gray-200 transition-all duration-300 flex flex-col ${
       collapsed ? 'w-16' : 'w-64'
-    } h-screen sticky top-0`}>
+    } h-screen sticky top-0 lg:relative lg:translate-x-0 ${
+      collapsed ? 'translate-x-0' : 'translate-x-0'
+    } fixed lg:static z-40`}>
       {/* Header */}
       <div className="p-4 border-b border-gray-200 flex items-center justify-between">
         {!collapsed && (
@@ -119,7 +121,7 @@ const Sidebar = ({ collapsed, onToggle }) => {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+      <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
         {menuItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.path);
@@ -128,14 +130,14 @@ const Sidebar = ({ collapsed, onToggle }) => {
             <Link
               key={item.path}
               to={item.path}
-              className={`sidebar-item flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-all duration-200 group ${
+              className={`sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg transition-all duration-200 group ${
                 active
                   ? 'bg-primary-50 text-primary-700 border-r-2 border-primary-500'
                   : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
               }`}
               title={collapsed ? item.name : ''}
             >
-              <Icon className={`w-5 h-5 flex-shrink-0 ${
+              <Icon className={`w-4 h-4 flex-shrink-0 ${
                 active ? 'text-primary-600' : 'text-gray-500 group-hover:text-gray-700'
               }`} />
               
@@ -153,7 +155,7 @@ const Sidebar = ({ collapsed, onToggle }) => {
               )}
               
               {!collapsed && active && (
-                <div className="w-2 h-2 bg-primary-500 rounded-full flex-shrink-0"></div>
+                <div className="w-1.5 h-1.5 bg-primary-500 rounded-full flex-shrink-0"></div>
               )}
             </Link>
           );
