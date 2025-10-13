@@ -1,118 +1,123 @@
 export const menuItems = [
-  // Nhà hàng Sài Gòn
   {
     id: 1,
     restaurantId: 1,
     name: "Phở Bò Tái",
-    description: "Phở bò tái truyền thống với nước dùng đậm đà",
+    description: "Phở bò truyền thống với thịt bò tái, hành lá và rau thơm",
     price: 65000,
-    category: "Món chính",
-    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300",
+    category: "Phở",
+    image: "/assets/images/default-food.svg",
     available: true,
     preparationTime: 15,
-    ingredients: ["Bánh phở", "Thịt bò tái", "Hành lá", "Ngò gai"]
+    ingredients: ["Bánh phở", "Thịt bò tái", "Hành lá", "Rau thơm", "Nước dùng"]
   },
   {
     id: 2,
     restaurantId: 1,
-    name: "Gỏi Cuốn",
-    description: "Gỏi cuốn tôm thịt tươi ngon với nước chấm đặc biệt",
-    price: 35000,
-    category: "Khai vị",
-    image: "https://images.unsplash.com/photo-1559847844-d721426d6edc?w=300",
+    name: "Phở Gà",
+    description: "Phở gà thơm ngon với thịt gà luộc và nước dùng trong",
+    price: 60000,
+    category: "Phở",
+    image: "/assets/images/default-food.svg",
     available: true,
-    preparationTime: 10,
-    ingredients: ["Bánh tráng", "Tôm", "Thịt ba chỉ", "Bún", "Rau sống"]
+    preparationTime: 12,
+    ingredients: ["Bánh phở", "Thịt gà", "Hành lá", "Rau thơm", "Nước dùng gà"]
   },
   {
     id: 3,
-    restaurantId: 1,
-    name: "Cơm Tấm",
-    description: "Cơm tấm sườn nướng với chả trứng và bì",
-    price: 55000,
-    category: "Món chính",
-    image: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=300",
+    restaurantId: 2,
+    name: "Bún Bò Huế",
+    description: "Bún bò Huế cay nồng đặc trưng miền Trung",
+    price: 70000,
+    category: "Bún",
+    image: "/assets/images/default-food.svg",
     available: true,
-    preparationTime: 20,
-    ingredients: ["Cơm tấm", "Sườn nướng", "Chả trứng", "Bì", "Đồ chua"]
+    preparationTime: 18,
+    ingredients: ["Bún", "Thịt bò", "Chả cua", "Tôm", "Nước dùng cay"]
   },
-
-  // Tokyo Sushi Bar
   {
     id: 4,
     restaurantId: 2,
-    name: "Sushi Set A",
-    description: "Set sushi cao cấp gồm 12 miếng sushi tươi ngon",
-    price: 280000,
-    category: "Set menu",
-    image: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=300",
+    name: "Cơm Tấm Sườn Nướng",
+    description: "Cơm tấm với sườn nướng thơm lừng, chả trứng và bì",
+    price: 75000,
+    category: "Cơm",
+    image: "/assets/images/default-food.svg",
     available: true,
-    preparationTime: 25,
-    ingredients: ["Cá hồi", "Cá ngừ", "Tôm", "Cơm sushi", "Wasabi"]
+    preparationTime: 20,
+    ingredients: ["Cơm tấm", "Sườn nướng", "Chả trứng", "Bì", "Nước mắm pha"]
   },
   {
     id: 5,
-    restaurantId: 2,
-    name: "Ramen Tonkotsu",
-    description: "Ramen nước dùng xương heo đậm đà với thịt xá xíu",
-    price: 120000,
-    category: "Món chính",
-    image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=300",
+    restaurantId: 3,
+    name: "Bánh Mì Thịt Nướng",
+    description: "Bánh mì giòn với thịt nướng, pate và rau sống",
+    price: 25000,
+    category: "Bánh mì",
+    image: "/assets/images/default-food.svg",
     available: true,
-    preparationTime: 18,
-    ingredients: ["Mì ramen", "Nước dùng tonkotsu", "Thịt xá xíu", "Trứng"]
+    preparationTime: 8,
+    ingredients: ["Bánh mì", "Thịt nướng", "Pate", "Rau sống", "Đồ chua"]
   },
-
-  // Pizza Corner
   {
     id: 6,
     restaurantId: 3,
-    name: "Pizza Margherita",
-    description: "Pizza truyền thống Ý với cà chua, mozzarella và húng quế",
-    price: 180000,
-    category: "Pizza",
-    image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=300",
+    name: "Chè Ba Màu",
+    description: "Chè ba màu truyền thống với đậu xanh, đậu đỏ và thạch",
+    price: 20000,
+    category: "Chè",
+    image: "/assets/images/default-food.svg",
     available: true,
-    preparationTime: 22,
-    ingredients: ["Bột pizza", "Cà chua", "Mozzarella", "Húng quế"]
+    preparationTime: 5,
+    ingredients: ["Đậu xanh", "Đậu đỏ", "Thạch", "Nước cốt dừa", "Đá bào"]
   },
   {
     id: 7,
-    restaurantId: 3,
-    name: "Pizza Pepperoni",
-    description: "Pizza với xúc xích pepperoni và phô mai mozzarella",
-    price: 220000,
-    category: "Pizza",
-    image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=300",
+    restaurantId: 4,
+    name: "Gỏi Cuốn Tôm Thịt",
+    description: "Gỏi cuốn tươi với tôm, thịt và rau sống, chấm nước mắm",
+    price: 45000,
+    category: "Gỏi",
+    image: "/assets/images/default-food.svg",
     available: true,
-    preparationTime: 22,
-    ingredients: ["Bột pizza", "Pepperoni", "Mozzarella", "Sốt cà chua"]
+    preparationTime: 10,
+    ingredients: ["Bánh tráng", "Tôm", "Thịt luộc", "Rau sống", "Bún"]
   },
-
-  // BBQ House
   {
     id: 8,
-    restaurantId: 5,
-    name: "BBQ Set for 2",
-    description: "Set nướng Hàn Quốc cho 2 người với thịt bò và thịt heo",
-    price: 450000,
-    category: "Set menu",
-    image: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=300",
+    restaurantId: 4,
+    name: "Cà Phê Sữa Đá",
+    description: "Cà phê phin truyền thống với sữa đặc và đá",
+    price: 18000,
+    category: "Đồ uống",
+    image: "/assets/images/default-food.svg",
     available: true,
-    preparationTime: 30,
-    ingredients: ["Thịt bò", "Thịt heo", "Kimchi", "Rau sống", "Banchan"]
+    preparationTime: 5,
+    ingredients: ["Cà phê phin", "Sữa đặc", "Đá"]
   },
   {
     id: 9,
     restaurantId: 5,
-    name: "Bulgogi",
-    description: "Thịt bò nướng kiểu Hàn với gia vị đặc trưng",
-    price: 180000,
-    category: "Món chính",
-    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300",
+    name: "Bánh Xèo",
+    description: "Bánh xèo giòn với tôm, thịt và giá đỗ",
+    price: 55000,
+    category: "Bánh",
+    image: "/assets/images/default-food.svg",
     available: true,
-    preparationTime: 25,
-    ingredients: ["Thịt bò", "Nước sốt bulgogi", "Hành tây", "Tỏi"]
+    preparationTime: 15,
+    ingredients: ["Bột bánh xèo", "Tôm", "Thịt", "Giá đỗ", "Rau sống"]
+  },
+  {
+    id: 10,
+    restaurantId: 5,
+    name: "Trà Đá",
+    description: "Trà đá mát lạnh, thức uống phổ biến",
+    price: 5000,
+    category: "Đồ uống",
+    image: "/assets/images/default-food.svg",
+    available: true,
+    preparationTime: 2,
+    ingredients: ["Trà", "Đá", "Đường"]
   }
 ];
 

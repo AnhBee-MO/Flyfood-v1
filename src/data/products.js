@@ -14,7 +14,7 @@ export const products = [
     availability: true,
     preparationTime: 8,
     calories: 650,
-    image: "/assets/products/classic-burger.jpg",
+    image: "/assets/products/classic-burger.svg",
     ingredients: [
       { name: "Beef Patty", quantity: 1, unit: "piece" },
       { name: "Burger Bun", quantity: 1, unit: "piece" },
@@ -53,7 +53,7 @@ export const products = [
     availability: true,
     preparationTime: 6,
     calories: 420,
-    image: "/assets/products/chicken-caesar-salad.jpg",
+    image: "/assets/products/chicken-caesar-salad.svg",
     ingredients: [
       { name: "Romaine Lettuce", quantity: 3, unit: "cups" },
       { name: "Grilled Chicken", quantity: 6, unit: "oz" },
@@ -91,7 +91,7 @@ export const products = [
     availability: true,
     preparationTime: 15,
     calories: 800,
-    image: "/assets/products/margherita-pizza.jpg",
+    image: "/assets/products/margherita-pizza.svg",
     ingredients: [
       { name: "Pizza Dough", quantity: 1, unit: "piece" },
       { name: "Tomato Sauce", quantity: 0.5, unit: "cup" },
@@ -129,7 +129,7 @@ export const products = [
     availability: true,
     preparationTime: 12,
     calories: 920,
-    image: "/assets/products/fish-and-chips.jpg",
+    image: "/assets/products/fish-and-chips.svg",
     ingredients: [
       { name: "Cod Fillet", quantity: 8, unit: "oz" },
       { name: "Beer Batter", quantity: 0.5, unit: "cup" },
@@ -167,7 +167,7 @@ export const products = [
     availability: true,
     preparationTime: 10,
     calories: 580,
-    image: "/assets/products/chicken-wings.jpg",
+    image: "/assets/products/chicken-wings.svg",
     ingredients: [
       { name: "Chicken Wings", quantity: 8, unit: "pieces" },
       { name: "Wing Sauce", quantity: 3, unit: "tbsp" },
@@ -204,7 +204,7 @@ export const products = [
     availability: true,
     preparationTime: 3,
     calories: 480,
-    image: "/assets/products/chocolate-milkshake.jpg",
+    image: "/assets/products/chocolate-milkshake.svg",
     ingredients: [
       { name: "Vanilla Ice Cream", quantity: 3, unit: "scoops" },
       { name: "Chocolate Syrup", quantity: 3, unit: "tbsp" },
@@ -242,7 +242,7 @@ export const products = [
     availability: true,
     preparationTime: 5,
     calories: 380,
-    image: "/assets/products/veggie-wrap.jpg",
+    image: "/assets/products/veggie-wrap.svg",
     ingredients: [
       { name: "Spinach Tortilla", quantity: 1, unit: "piece" },
       { name: "Hummus", quantity: 3, unit: "tbsp" },
@@ -282,7 +282,7 @@ export const products = [
     availability: false,
     preparationTime: 25,
     calories: 1200,
-    image: "/assets/products/bbq-ribs.jpg",
+    image: "/assets/products/bbq-ribs.svg",
     ingredients: [
       { name: "Pork Ribs", quantity: 12, unit: "oz" },
       { name: "BBQ Sauce", quantity: 4, unit: "tbsp" },
@@ -319,7 +319,7 @@ export const products = [
     availability: true,
     preparationTime: 5,
     calories: 320,
-    image: "/assets/products/greek-salad.jpg",
+    image: "/assets/products/greek-salad.svg",
     ingredients: [
       { name: "Mixed Greens", quantity: 3, unit: "cups" },
       { name: "Feta Cheese", quantity: 2, unit: "oz" },
@@ -358,7 +358,7 @@ export const products = [
     availability: true,
     preparationTime: 2,
     calories: 120,
-    image: "/assets/products/iced-coffee.jpg",
+    image: "/assets/products/iced-coffee.svg",
     ingredients: [
       { name: "Cold Brew Coffee", quantity: 12, unit: "oz" },
       { name: "Ice", quantity: 1, unit: "cup" },

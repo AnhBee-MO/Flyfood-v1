@@ -1,0 +1,40 @@
+<svg width="300" height="200" viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="300" height="200" fill="#FFF3E0"/>
+  
+  <!-- Pizza Base/Crust -->
+  <circle cx="150" cy="100" r="90" fill="#DEB887"/>
+  <circle cx="150" cy="100" r="80" fill="#F5DEB3"/>
+  
+  <!-- Tomato Sauce -->
+  <circle cx="150" cy="100" r="75" fill="#FF6B6B"/>
+  
+  <!-- Mozzarella Cheese -->
+  <circle cx="130" cy="85" r="15" fill="#FFF8DC"/>
+  <circle cx="170" cy="90" r="18" fill="#FFF8DC"/>
+  <circle cx="140" cy="115" r="16" fill="#FFF8DC"/>
+  <circle cx="175" cy="120" r="14" fill="#FFF8DC"/>
+  <circle cx="120" cy="120" r="12" fill="#FFF8DC"/>
+  <circle cx="160" cy="70" r="13" fill="#FFF8DC"/>
+  
+  <!-- Fresh Basil Leaves -->
+  <ellipse cx="135" cy="95" rx="8" ry="12" fill="#228B22" transform="rotate(20 135 95)"/>
+  <ellipse cx="165" cy="105" rx="8" ry="12" fill="#32CD32" transform="rotate(-15 165 105)"/>
+  <ellipse cx="145" cy="125" rx="8" ry="12" fill="#228B22" transform="rotate(45 145 125)"/>
+  <ellipse cx="125" cy="110" rx="8" ry="12" fill="#32CD32" transform="rotate(-30 125 110)"/>
+  <ellipse cx="170" cy="80" rx="8" ry="12" fill="#228B22" transform="rotate(60 170 80)"/>
+  <ellipse cx="155" cy="115" rx="8" ry="12" fill="#32CD32" transform="rotate(10 155 115)"/>
+  
+  <!-- Basil Leaf Details -->
+  <line x1="135" y1="90" x2="135" y2="100" stroke="#006400" stroke-width="0.5"/>
+  <line x1="165" y1="100" x2="165" y2="110" stroke="#006400" stroke-width="0.5"/>
+  <line x1="145" y1="120" x2="145" y2="130" stroke="#006400" stroke-width="0.5"/>
+  
+  <!-- Olive Oil Drizzle -->
+  <path d="M100 80 Q120 85 140 80 Q160 85 180 80" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.6"/>
+  <path d="M110 120 Q130 125 150 120 Q170 125 190 120" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.6"/>
+  
+  <!-- Crust Texture -->
+  <circle cx="150" cy="100" r="90" fill="none" stroke="#CD853F" stroke-width="2"/>
+  <circle cx="150" cy="100" r="85" fill="none" stroke="#D2B48C" stroke-width="1" opacity="0.5"/>
+</svg>

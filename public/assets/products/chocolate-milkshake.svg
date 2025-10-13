@@ -1,0 +1,67 @@
+<svg width="300" height="200" viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="300" height="200" fill="#FFF8F0"/>
+  
+  <!-- Glass Base -->
+  <path d="M120 180 L180 180 L175 80 L125 80 Z" fill="#F0F8FF" stroke="#E0E0E0" stroke-width="2"/>
+  
+  <!-- Milkshake -->
+  <path d="M125 175 L175 175 L172 85 L128 85 Z" fill="#8B4513"/>
+  
+  <!-- Milkshake Gradient -->
+  <path d="M125 175 L175 175 L172 85 L128 85 Z" fill="url(#chocolateGradient)"/>
+  
+  <!-- Whipped Cream -->
+  <ellipse cx="150" cy="80" rx="30" ry="15" fill="#FFFACD"/>
+  <ellipse cx="140" cy="75" rx="15" ry="10" fill="#FFF8DC"/>
+  <ellipse cx="160" cy="75" rx="15" ry="10" fill="#FFF8DC"/>
+  <ellipse cx="150" cy="70" rx="20" ry="12" fill="#FFFACD"/>
+  <ellipse cx="145" cy="65" rx="12" ry="8" fill="#FFF8DC"/>
+  <ellipse cx="155" cy="65" rx="12" ry="8" fill="#FFF8DC"/>
+  
+  <!-- Chocolate Chips on Whipped Cream -->
+  <ellipse cx="145" cy="72" rx="2" ry="3" fill="#654321"/>
+  <ellipse cx="155" cy="74" rx="2" ry="3" fill="#654321"/>
+  <ellipse cx="150" cy="68" rx="2" ry="3" fill="#654321"/>
+  <ellipse cx="140" cy="76" rx="2" ry="3" fill="#654321"/>
+  <ellipse cx="160" cy="70" rx="2" ry="3" fill="#654321"/>
+  
+  <!-- Straw -->
+  <rect x="165" y="40" width="6" height="80" fill="#FF69B4"/>
+  <rect x="165" y="40" width="6" height="80" fill="url(#strawGradient)"/>
+  
+  <!-- Straw Stripes -->
+  <rect x="165" y="45" width="6" height="3" fill="#FF1493"/>
+  <rect x="165" y="55" width="6" height="3" fill="#FF1493"/>
+  <rect x="165" y="65" width="6" height="3" fill="#FF1493"/>
+  <rect x="165" y="75" width="6" height="3" fill="#FF1493"/>
+  <rect x="165" y="85" width="6" height="3" fill="#FF1493"/>
+  <rect x="165" y="95" width="6" height="3" fill="#FF1493"/>
+  <rect x="165" y="105" width="6" height="3" fill="#FF1493"/>
+  
+  <!-- Cherry on Top -->
+  <circle cx="150" cy="62" r="4" fill="#DC143C"/>
+  <path d="M150 58 Q148 55 145 57" fill="none" stroke="#228B22" stroke-width="2"/>
+  <ellipse cx="146" cy="56" rx="2" ry="4" fill="#32CD32" transform="rotate(-30 146 56)"/>
+  
+  <!-- Glass Rim -->
+  <ellipse cx="150" cy="80" rx="27" ry="5" fill="none" stroke="#E0E0E0" stroke-width="2"/>
+  
+  <!-- Glass Highlights -->
+  <path d="M125 85 L125 175" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.5"/>
+  <path d="M130 85 L130 175" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.3"/>
+  
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="chocolateGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#A0522D;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8B4513;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="strawGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF69B4;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFB6C1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF69B4;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>

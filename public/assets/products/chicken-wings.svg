@@ -1,0 +1,61 @@
+<svg width="300" height="200" viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="300" height="200" fill="#FFF5EE"/>
+  
+  <!-- Plate -->
+  <ellipse cx="150" cy="170" rx="130" ry="18" fill="#F0F0F0"/>
+  
+  <!-- Chicken Wings -->
+  <!-- Wing 1 -->
+  <ellipse cx="100" cy="120" rx="35" ry="15" fill="#D2691E" transform="rotate(-20 100 120)"/>
+  <ellipse cx="100" cy="118" rx="35" ry="15" fill="#CD853F" transform="rotate(-20 100 118)"/>
+  
+  <!-- Wing 2 -->
+  <ellipse cx="150" cy="110" rx="40" ry="18" fill="#D2691E" transform="rotate(10 150 110)"/>
+  <ellipse cx="150" cy="108" rx="40" ry="18" fill="#CD853F" transform="rotate(10 150 108)"/>
+  
+  <!-- Wing 3 -->
+  <ellipse cx="200" cy="125" rx="38" ry="16" fill="#D2691E" transform="rotate(25 200 125)"/>
+  <ellipse cx="200" cy="123" rx="38" ry="16" fill="#CD853F" transform="rotate(25 200 123)"/>
+  
+  <!-- Wing 4 (overlapping) -->
+  <ellipse cx="120" cy="140" rx="36" ry="17" fill="#D2691E" transform="rotate(-10 120 140)"/>
+  <ellipse cx="120" cy="138" rx="36" ry="17" fill="#CD853F" transform="rotate(-10 120 138)"/>
+  
+  <!-- Wing 5 -->
+  <ellipse cx="180" cy="145" rx="34" ry="15" fill="#D2691E" transform="rotate(15 180 145)"/>
+  <ellipse cx="180" cy="143" rx="34" ry="15" fill="#CD853F" transform="rotate(15 180 143)"/>
+  
+  <!-- Buffalo Sauce Glaze -->
+  <ellipse cx="100" cy="118" rx="30" ry="12" fill="#FF4500" opacity="0.6" transform="rotate(-20 100 118)"/>
+  <ellipse cx="150" cy="108" rx="35" ry="15" fill="#FF4500" opacity="0.6" transform="rotate(10 150 108)"/>
+  <ellipse cx="200" cy="123" rx="33" ry="13" fill="#FF4500" opacity="0.6" transform="rotate(25 200 123)"/>
+  <ellipse cx="120" cy="138" rx="31" ry="14" fill="#FF4500" opacity="0.6" transform="rotate(-10 120 138)"/>
+  <ellipse cx="180" cy="143" rx="29" ry="12" fill="#FF4500" opacity="0.6" transform="rotate(15 180 143)"/>
+  
+  <!-- Celery Sticks -->
+  <rect x="50" y="140" width="6" height="30" fill="#90EE90"/>
+  <rect x="58" y="145" width="6" height="25" fill="#98FB98"/>
+  <rect x="66" y="142" width="6" height="28" fill="#90EE90"/>
+  <rect x="74" y="147" width="6" height="23" fill="#98FB98"/>
+  
+  <!-- Celery Leaves -->
+  <ellipse cx="53" cy="138" rx="3" ry="6" fill="#228B22"/>
+  <ellipse cx="61" cy="143" rx="3" ry="6" fill="#228B22"/>
+  <ellipse cx="69" cy="140" rx="3" ry="6" fill="#228B22"/>
+  <ellipse cx="77" cy="145" rx="3" ry="6" fill="#228B22"/>
+  
+  <!-- Blue Cheese Dip -->
+  <ellipse cx="240" cy="150" rx="20" ry="12" fill="#F5F5DC"/>
+  <ellipse cx="240" cy="148" rx="20" ry="12" fill="#FFFACD"/>
+  
+  <!-- Blue Cheese Chunks -->
+  <circle cx="235" cy="148" r="2" fill="#4169E1"/>
+  <circle cx="245" cy="150" r="1.5" fill="#4169E1"/>
+  <circle cx="240" cy="145" r="1" fill="#4169E1"/>
+  
+  <!-- Sauce Drips -->
+  <path d="M90 130 Q95 135 85 140" fill="#FF4500" opacity="0.4"/>
+  <path d="M160 120 Q165 125 155 130" fill="#FF4500" opacity="0.4"/>
+  <path d="M210 135 Q215 140 205 145" fill="#FF4500" opacity="0.4"/>
+</svg>

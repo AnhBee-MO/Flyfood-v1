@@ -1,0 +1,40 @@
+<svg width="300" height="200" viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="300" height="200" fill="#F9FBE7"/>
+  
+  <!-- Bowl -->
+  <ellipse cx="150" cy="170" rx="130" ry="20" fill="#E8EAF6"/>
+  <ellipse cx="150" cy="165" rx="130" ry="20" fill="#F5F5F5"/>
+  <path d="M20 165 Q20 120 150 120 Q280 120 280 165" fill="none" stroke="#E0E0E0" stroke-width="2"/>
+  
+  <!-- Lettuce Base -->
+  <path d="M50 150 Q60 140 80 145 Q100 135 120 145 Q140 135 150 140 Q160 135 180 145 Q200 135 220 145 Q240 140 250 150 L250 160 Q240 155 220 160 Q200 150 180 160 Q160 150 150 155 Q140 150 120 160 Q100 150 80 160 Q60 155 50 160 Z" fill="#4CAF50"/>
+  
+  <!-- More Lettuce Layers -->
+  <path d="M60 145 Q80 135 100 140 Q120 130 140 140 Q160 130 180 140 Q200 130 220 140 Q240 135 240 145 L240 155 Q220 150 200 155 Q180 145 160 155 Q140 145 120 155 Q100 145 80 155 Q60 150 60 155 Z" fill="#66BB6A"/>
+  
+  <!-- Grilled Chicken Strips -->
+  <ellipse cx="120" cy="135" rx="20" ry="8" fill="#F5DEB3" transform="rotate(-15 120 135)"/>
+  <ellipse cx="150" cy="140" rx="25" ry="10" fill="#DEB887" transform="rotate(10 150 140)"/>
+  <ellipse cx="180" cy="135" rx="22" ry="9" fill="#F5DEB3" transform="rotate(-20 180 135)"/>
+  
+  <!-- Grill Marks on Chicken -->
+  <line x1="110" y1="135" x2="130" y2="135" stroke="#8B4513" stroke-width="1"/>
+  <line x1="140" y1="140" x2="160" y2="140" stroke="#8B4513" stroke-width="1"/>
+  <line x1="170" y1="135" x2="190" y2="135" stroke="#8B4513" stroke-width="1"/>
+  
+  <!-- Parmesan Cheese Shavings -->
+  <path d="M100 130 L110 125 L115 130 L105 135 Z" fill="#FFF8DC"/>
+  <path d="M160 125 L170 120 L175 125 L165 130 Z" fill="#FFF8DC"/>
+  <path d="M190 130 L200 125 L205 130 L195 135 Z" fill="#FFF8DC"/>
+  <path d="M130 125 L140 120 L145 125 L135 130 Z" fill="#FFF8DC"/>
+  
+  <!-- Croutons -->
+  <rect x="110" y="145" width="8" height="8" fill="#D2691E" transform="rotate(20 114 149)"/>
+  <rect x="170" y="145" width="8" height="8" fill="#CD853F" transform="rotate(-15 174 149)"/>
+  <rect x="200" y="140" width="8" height="8" fill="#D2691E" transform="rotate(30 204 144)"/>
+  <rect x="80" y="140" width="8" height="8" fill="#CD853F" transform="rotate(-10 84 144)"/>
+  
+  <!-- Caesar Dressing Drizzle -->
+  <path d="M70 155 Q90 150 110 155 Q130 150 150 155 Q170 150 190 155 Q210 150 230 155" fill="none" stroke="#F5F5DC" stroke-width="3" opacity="0.8"/>
+</svg>

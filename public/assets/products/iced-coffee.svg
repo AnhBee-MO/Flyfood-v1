@@ -1,0 +1,78 @@
+<svg width="300" height="200" viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="300" height="200" fill="#FFF8F0"/>
+  
+  <!-- Glass -->
+  <path d="M110 180 L190 180 L185 70 L115 70 Z" fill="#F0F8FF" stroke="#E0E0E0" stroke-width="2"/>
+  
+  <!-- Coffee -->
+  <path d="M115 175 L185 175 L182 100 L118 100 Z" fill="#8B4513"/>
+  
+  <!-- Coffee Gradient -->
+  <path d="M115 175 L185 175 L182 100 L118 100 Z" fill="url(#coffeeGradient)"/>
+  
+  <!-- Ice Cubes -->
+  <rect x="125" y="110" width="15" height="15" fill="#E6F3FF" stroke="#B0E0E6" stroke-width="1" transform="rotate(15 132.5 117.5)"/>
+  <rect x="150" y="120" width="12" height="12" fill="#F0F8FF" stroke="#B0E0E6" stroke-width="1" transform="rotate(-10 156 126)"/>
+  <rect x="165" y="105" width="14" height="14" fill="#E6F3FF" stroke="#B0E0E6" stroke-width="1" transform="rotate(25 172 112)"/>
+  <rect x="135" y="140" width="13" height="13" fill="#F0F8FF" stroke="#B0E0E6" stroke-width="1" transform="rotate(-20 141.5 146.5)"/>
+  <rect x="160" y="145" width="11" height="11" fill="#E6F3FF" stroke="#B0E0E6" stroke-width="1" transform="rotate(30 165.5 150.5)"/>
+  
+  <!-- Ice Cube Highlights -->
+  <rect x="127" y="112" width="3" height="3" fill="#FFFFFF" opacity="0.8"/>
+  <rect x="152" y="122" width="3" height="3" fill="#FFFFFF" opacity="0.8"/>
+  <rect x="167" y="107" width="3" height="3" fill="#FFFFFF" opacity="0.8"/>
+  <rect x="137" y="142" width="3" height="3" fill="#FFFFFF" opacity="0.8"/>
+  <rect x="162" y="147" width="3" height="3" fill="#FFFFFF" opacity="0.8"/>
+  
+  <!-- Cream Swirl -->
+  <path d="M120 95 Q140 90 160 95 Q180 90 180 100 Q160 105 140 100 Q120 105 120 95" fill="#FFFACD" opacity="0.7"/>
+  
+  <!-- Straw -->
+  <rect x="170" y="40" width="6" height="100" fill="#FF69B4"/>
+  <rect x="170" y="40" width="6" height="100" fill="url(#strawGradient)"/>
+  
+  <!-- Straw Stripes -->
+  <rect x="170" y="45" width="6" height="3" fill="#FF1493"/>
+  <rect x="170" y="55" width="6" height="3" fill="#FF1493"/>
+  <rect x="170" y="65" width="6" height="3" fill="#FF1493"/>
+  <rect x="170" y="75" width="6" height="3" fill="#FF1493"/>
+  <rect x="170" y="85" width="6" height="3" fill="#FF1493"/>
+  <rect x="170" y="95" width="6" height="3" fill="#FF1493"/>
+  <rect x="170" y="105" width="6" height="3" fill="#FF1493"/>
+  <rect x="170" y="115" width="6" height="3" fill="#FF1493"/>
+  <rect x="170" y="125" width="6" height="3" fill="#FF1493"/>
+  
+  <!-- Glass Rim -->
+  <ellipse cx="150" cy="70" rx="37" ry="5" fill="none" stroke="#E0E0E0" stroke-width="2"/>
+  
+  <!-- Glass Highlights -->
+  <path d="M115 75 L115 175" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.5"/>
+  <path d="M120 75 L120 175" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.3"/>
+  
+  <!-- Coffee Beans Decoration -->
+  <ellipse cx="80" cy="100" rx="4" ry="6" fill="#654321" transform="rotate(20 80 100)"/>
+  <ellipse cx="220" cy="120" rx="4" ry="6" fill="#654321" transform="rotate(-15 220 120)"/>
+  <ellipse cx="90" cy="140" rx="4" ry="6" fill="#654321" transform="rotate(45 90 140)"/>
+  <ellipse cx="210" cy="90" rx="4" ry="6" fill="#654321" transform="rotate(-30 210 90)"/>
+  
+  <!-- Bean Split Lines -->
+  <line x1="80" y1="95" x2="80" y2="105" stroke="#8B4513" stroke-width="1"/>
+  <line x1="220" y1="115" x2="220" y2="125" stroke="#8B4513" stroke-width="1"/>
+  <line x1="90" y1="135" x2="90" y2="145" stroke="#8B4513" stroke-width="1"/>
+  <line x1="210" y1="85" x2="210" y2="95" stroke="#8B4513" stroke-width="1"/>
+  
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="coffeeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#A0522D;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8B4513;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="strawGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF69B4;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFB6C1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF69B4;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>

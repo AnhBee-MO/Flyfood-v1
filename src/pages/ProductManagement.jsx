@@ -25,6 +25,8 @@ import {
   Award,
   AlertTriangle
 } from 'lucide-react';
+import ImageWithFallback from '../components/common/ImageWithFallback';
+import { products } from '../data/products';
 
 const ProductManagement = () => {
   const [activeTab, setActiveTab] = useState('products');
@@ -32,144 +34,7 @@ const ProductManagement = () => {
   const [selectedCategory, setSelectedCategory] = useState('tat-ca');
   const [selectedBrand, setSelectedBrand] = useState('tat-ca');
 
-  // Sample products data
-  const products = [
-    {
-      id: 1,
-      name: 'Big Mac Burger',
-      brand: 'McDonald\'s',
-      category: 'Burger',
-      price: 89000,
-      cost: 45000,
-      margin: 49.4,
-      image: '/api/placeholder/150/150',
-      description: 'Hai miếng thịt bò, sốt đặc biệt, rau xà lách, phô mai, dưa chua, hành tây trên bánh mì vừng.',
-      ingredients: ['Thịt Bò', 'Sốt Đặc Biệt', 'Rau Xà Lách', 'Phô Mai', 'Dưa Chua', 'Hành Tây', 'Bánh Mì Vừng'],
-      preparationTime: 8,
-      difficulty: 'Trung bình',
-      calories: 563,
-      rating: 4.8,
-      totalOrders: 2456,
-      revenue: 218584000,
-      status: 'hoat-dong',
-      allergens: ['Gluten', 'Sữa', 'Vừng'],
-      nutritionFacts: {
-        protein: 25,
-        carbs: 45,
-        fat: 33,
-        fiber: 3,
-        sugar: 6
-      }
-    },
-    {
-      id: 2,
-      name: 'Pizza Margherita',
-      brand: 'Pizza Hut',
-      category: 'Pizza',
-      price: 159000,
-      cost: 65000,
-      margin: 59.1,
-      image: '/api/placeholder/150/150',
-      description: 'Pizza cổ điển với sốt cà chua, phô mai mozzarella và lá húng quế tươi.',
-      ingredients: ['Bột Pizza', 'Sốt Cà Chua', 'Mozzarella', 'Húng Quế Tươi', 'Dầu Olive'],
-      preparationTime: 15,
-      difficulty: 'Dễ',
-      calories: 285,
-      rating: 4.6,
-      totalOrders: 1834,
-      revenue: 291606000,
-      status: 'hoat-dong',
-      allergens: ['Gluten', 'Sữa'],
-      nutritionFacts: {
-        protein: 12,
-        carbs: 36,
-        fat: 10,
-        fiber: 2,
-        sugar: 4
-      }
-    },
-    {
-      id: 3,
-      name: 'Gà Giòn',
-      brand: 'KFC',
-      category: 'Gà',
-      price: 75000,
-      cost: 35000,
-      margin: 53.3,
-      image: '/api/placeholder/150/150',
-      description: 'Gà rán giòn với 11 loại thảo mộc và gia vị.',
-      ingredients: ['Ức Gà', 'Bột Mì', 'Gia Vị Bí Mật', 'Dầu'],
-      preparationTime: 12,
-      difficulty: 'Trung bình',
-      calories: 320,
-      rating: 4.7,
-      totalOrders: 3245,
-      revenue: 243375000,
-      status: 'hoat-dong',
-      allergens: ['Gluten'],
-      nutritionFacts: {
-        protein: 28,
-        carbs: 8,
-        fat: 20,
-        fiber: 0,
-        sugar: 0
-      }
-    },
-    {
-      id: 4,
-      name: 'Beef Pho',
-      brand: 'Pho 24',
-      category: 'Vietnamese',
-      price: 65000,
-      cost: 25000,
-      margin: 61.5,
-      image: '/api/placeholder/150/150',
-      description: 'Traditional Vietnamese noodle soup with beef and herbs.',
-      ingredients: ['Rice Noodles', 'Beef Broth', 'Beef Slices', 'Onions', 'Herbs'],
-      preparationTime: 10,
-      difficulty: 'Dễ',
-      calories: 350,
-      rating: 4.9,
-      totalOrders: 1567,
-      revenue: 101855000,
-      status: 'hoat-dong',
-      allergens: [],
-      nutritionFacts: {
-        protein: 20,
-        carbs: 45,
-        fat: 8,
-        fiber: 2,
-        sugar: 3
-      }
-    },
-    {
-      id: 5,
-      name: 'Chocolate Sundae',
-      brand: 'Dairy Queen',
-      category: 'Desserts',
-      price: 45000,
-      cost: 18000,
-      margin: 60.0,
-      image: '/api/placeholder/150/150',
-      description: 'Vanilla ice cream topped with chocolate sauce and whipped cream.',
-      ingredients: ['Vanilla Ice Cream', 'Chocolate Sauce', 'Whipped Cream', 'Cherry'],
-      preparationTime: 3,
-      difficulty: 'Dễ',
-      calories: 280,
-      rating: 4.5,
-      totalOrders: 987,
-      revenue: 44415000,
-      status: 'hoat-dong',
-      allergens: ['Dairy'],
-      nutritionFacts: {
-        protein: 5,
-        carbs: 35,
-        fat: 14,
-        fiber: 1,
-        sugar: 32
-      }
-    }
-  ];
+
 
   // Sample recipes data
   const recipes = [
@@ -206,7 +71,7 @@ const ProductManagement = () => {
   ];
 
   const categories = ['Burgers', 'Pizza', 'Chicken', 'Vietnamese', 'Desserts', 'Beverages', 'Sides'];
-  const brands = ['McDonald\'s', 'Pizza Hut', 'KFC', 'Pho 24', 'Dairy Queen'];
+  const brands = ['Downtown Branch', 'Uptown Location', 'Mall Food Court', 'Express Outlet'];
 
   // Filter products
   const filteredProducts = products.filter(product => {
@@ -214,7 +79,7 @@ const ProductManagement = () => {
                          product.description.toLowerCase().includes(searchQuery.toLowerCase());
     
     const matchesCategory = selectedCategory === 'tat-ca' || product.category === selectedCategory;
-    const matchesBrand = selectedBrand === 'tat-ca' || product.brand === selectedBrand;
+    const matchesBrand = selectedBrand === 'tat-ca' || product.restaurantName === selectedBrand;
     
     return matchesSearch && matchesCategory && matchesBrand;
   });
@@ -239,8 +104,8 @@ const ProductManagement = () => {
 
   // Calculate stats
   const totalProducts = products.length;
-  const avgRating = products.reduce((sum, product) => sum + product.rating, 0) / products.length;
-  const totalRevenue = products.reduce((sum, product) => sum + product.revenue, 0);
+  const avgRating = 4.5; // Default rating since products don't have rating field
+  const totalRevenue = products.reduce((sum, product) => sum + (product.price * 100), 0); // Estimate revenue
   const avgMargin = products.reduce((sum, product) => sum + product.margin, 0) / products.length;
 
   return (
@@ -388,10 +253,11 @@ const ProductManagement = () => {
                 {filteredProducts.map((product) => (
                   <div key={product.id} className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
                     <div className="relative">
-                      <img 
+                      <ImageWithFallback 
                         src={product.image} 
                         alt={product.name}
                         className="w-full h-48 object-cover"
+                        fallbackSrc="/api/placeholder/150/150"
                       />
                       <div className="absolute top-2 right-2">
                         <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(product.status)}`}>
@@ -400,7 +266,7 @@ const ProductManagement = () => {
                       </div>
                       <div className="absolute bottom-2 left-2">
                         <span className="bg-black bg-opacity-50 text-white px-2 py-1 rounded text-xs">
-                          {product.brand}
+                          {product.restaurantName}
                         </span>
                       </div>
                     </div>
@@ -413,7 +279,7 @@ const ProductManagement = () => {
                         </div>
                         <div className="flex items-center space-x-1">
                           <Star className="w-4 h-4 text-yellow-400 fill-current" />
-                          <span className="text-sm font-medium">{product.rating}</span>
+                          <span className="text-sm font-medium">4.5</span>
                         </div>
                       </div>
 
@@ -434,8 +300,8 @@ const ProductManagement = () => {
                           <p className="text-sm font-medium text-green-600">{product.margin}%</p>
                         </div>
                         <div>
-                          <p className="text-xs text-gray-500">Đơn hàng</p>
-                          <p className="text-sm font-medium">{product.totalOrders.toLocaleString()}</p>
+                          <p className="text-xs text-gray-500">Trạng thái</p>
+                          <p className="text-sm font-medium">{product.status}</p>
                         </div>
                         <div>
                           <p className="text-xs text-gray-500">Thời gian chuẩn bị</p>
@@ -444,8 +310,8 @@ const ProductManagement = () => {
                       </div>
 
                       <div className="flex items-center justify-between mb-3">
-                        <span className={`px-2 py-1 rounded-full text-xs font-medium ${getDifficultyColor(product.difficulty)}`}>
-                          {product.difficulty}
+                        <span className={`px-2 py-1 rounded-full text-xs font-medium ${getDifficultyColor('Trung bình')}`}>
+                          Trung bình
                         </span>
                         <div className="flex items-center space-x-1 text-xs text-gray-500">
                           <Zap className="w-3 h-3" />
@@ -455,11 +321,10 @@ const ProductManagement = () => {
 
                       <div className="flex items-center justify-between pt-3 border-t border-gray-200">
                         <div className="text-xs text-gray-500">
-                          Doanh thu: {new Intl.NumberFormat('vi-VN', {
+                          Giá: {new Intl.NumberFormat('vi-VN', {
                             style: 'currency',
-                            currency: 'VND',
-                            notation: 'compact'
-                          }).format(product.revenue)}
+                            currency: 'VND'
+                          }).format(product.price * 25000)}
                         </div>
                         <div className="flex items-center space-x-2">
                           <button className="text-blue-600 hover:text-blue-900">

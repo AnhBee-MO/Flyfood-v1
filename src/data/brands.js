@@ -3,7 +3,7 @@ export const brands = [
   {
     id: 1,
     name: "McDonald's",
-    logo: "/assets/logos/mcdonalds.svg",
+    logo: "/assets/images/default-logo.svg",
     category: "Fast Food",
     establishedYear: 1940,
     headquarters: "Chicago, USA",
@@ -25,7 +25,7 @@ export const brands = [
   {
     id: 2,
     name: "KFC",
-    logo: "/assets/logos/kfc.svg",
+    logo: "/assets/images/default-logo.svg",
     category: "Fast Food",
     establishedYear: 1930,
     headquarters: "Louisville, USA",
@@ -47,7 +47,7 @@ export const brands = [
   {
     id: 3,
     name: "Starbucks",
-    logo: "/assets/logos/starbucks.svg",
+    logo: "/assets/images/default-logo.svg",
     category: "Coffee Shop",
     establishedYear: 1971,
     headquarters: "Seattle, USA",
@@ -69,7 +69,7 @@ export const brands = [
   {
     id: 4,
     name: "Pizza Hut",
-    logo: "/assets/logos/pizzahut.svg",
+    logo: "/assets/images/default-logo.svg",
     category: "Pizza",
     establishedYear: 1958,
     headquarters: "Plano, USA",
@@ -91,7 +91,7 @@ export const brands = [
   {
     id: 5,
     name: "Subway",
-    logo: "/assets/logos/subway.svg",
+    logo: "/assets/images/default-logo.svg",
     category: "Sandwiches",
     establishedYear: 1965,
     headquarters: "Milford, USA",
@@ -113,7 +113,7 @@ export const brands = [
   {
     id: 6,
     name: "Domino's Pizza",
-    logo: "/assets/logos/dominos.svg",
+    logo: "/assets/images/default-logo.svg",
     category: "Pizza",
     establishedYear: 1960,
     headquarters: "Ann Arbor, USA",
@@ -135,7 +135,7 @@ export const brands = [
   {
     id: 7,
     name: "Taco Bell",
-    logo: "/assets/logos/tacobell.svg",
+    logo: "/assets/images/default-logo.svg",
     category: "Mexican Fast Food",
     establishedYear: 1962,
     headquarters: "Irvine, USA",
@@ -157,7 +157,7 @@ export const brands = [
   {
     id: 8,
     name: "Burger King",
-    logo: "/assets/logos/burgerking.svg",
+    logo: "/assets/images/default-logo.svg",
     category: "Fast Food",
     establishedYear: 1954,
     headquarters: "Miami, USA",

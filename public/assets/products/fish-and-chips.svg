@@ -1,0 +1,51 @@
+<svg width="300" height="200" viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="300" height="200" fill="#FFF8DC"/>
+  
+  <!-- Plate -->
+  <ellipse cx="150" cy="170" rx="140" ry="20" fill="#F5F5F5"/>
+  <ellipse cx="150" cy="165" rx="140" ry="20" fill="#FFFFFF"/>
+  
+  <!-- Fish Fillet (Beer Battered) -->
+  <ellipse cx="120" cy="130" rx="50" ry="20" fill="#F4A460"/>
+  <ellipse cx="120" cy="125" rx="50" ry="20" fill="#DEB887"/>
+  
+  <!-- Batter Texture -->
+  <path d="M80 125 Q90 120 100 125 Q110 120 120 125 Q130 120 140 125 Q150 120 160 125" fill="none" stroke="#CD853F" stroke-width="1"/>
+  <path d="M85 130 Q95 135 105 130 Q115 135 125 130 Q135 135 145 130 Q155 135 165 130" fill="none" stroke="#CD853F" stroke-width="1"/>
+  
+  <!-- French Fries -->
+  <rect x="180" y="100" width="8" height="40" fill="#FFD700" transform="rotate(5 184 120)"/>
+  <rect x="190" y="95" width="8" height="45" fill="#FFA500" transform="rotate(-3 194 117.5)"/>
+  <rect x="200" y="105" width="8" height="35" fill="#FFD700" transform="rotate(8 204 122.5)"/>
+  <rect x="210" y="100" width="8" height="40" fill="#FFA500" transform="rotate(-5 214 120)"/>
+  <rect x="220" y="110" width="8" height="30" fill="#FFD700" transform="rotate(10 224 125)"/>
+  <rect x="230" y="105" width="8" height="35" fill="#FFA500" transform="rotate(-2 234 122.5)"/>
+  <rect x="240" y="100" width="8" height="40" fill="#FFD700" transform="rotate(7 244 120)"/>
+  
+  <!-- More Fries Layer -->
+  <rect x="185" y="110" width="8" height="30" fill="#FF8C00" transform="rotate(-8 189 125)"/>
+  <rect x="195" y="115" width="8" height="25" fill="#FFD700" transform="rotate(12 199 127.5)"/>
+  <rect x="205" y="120" width="8" height="20" fill="#FF8C00" transform="rotate(-6 209 130)"/>
+  <rect x="215" y="115" width="8" height="25" fill="#FFD700" transform="rotate(9 219 127.5)"/>
+  <rect x="225" y="120" width="8" height="20" fill="#FF8C00" transform="rotate(-4 229 130)"/>
+  
+  <!-- Tartar Sauce -->
+  <ellipse cx="80" cy="140" rx="15" ry="8" fill="#F5F5DC"/>
+  <ellipse cx="80" cy="138" rx="15" ry="8" fill="#FFFACD"/>
+  
+  <!-- Lemon Wedge -->
+  <path d="M50 120 L70 120 L60 100 Z" fill="#FFFF00"/>
+  <path d="M50 120 L70 120 L60 140 Z" fill="#FFF8DC"/>
+  <line x1="60" y1="100" x2="60" y2="140" stroke="#228B22" stroke-width="1"/>
+  
+  <!-- Lemon Pulp Lines -->
+  <line x1="55" y1="110" x2="60" y2="120" stroke="#FFFFE0" stroke-width="1"/>
+  <line x1="65" y1="110" x2="60" y2="120" stroke="#FFFFE0" stroke-width="1"/>
+  <line x1="55" y1="130" x2="60" y2="120" stroke="#FFFFE0" stroke-width="1"/>
+  <line x1="65" y1="130" x2="60" y2="120" stroke="#FFFFE0" stroke-width="1"/>
+  
+  <!-- Parsley Garnish -->
+  <path d="M90 115 Q95 110 100 115 Q95 120 90 115" fill="#228B22"/>
+  <path d="M95 118 Q100 113 105 118 Q100 123 95 118" fill="#32CD32"/>
+</svg>
